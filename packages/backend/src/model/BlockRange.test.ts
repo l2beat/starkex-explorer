@@ -110,9 +110,10 @@ describe(BlockRange.name, () => {
     })
 
     it('works with huge data sets', () => {
+      const hash = Hash256.fake()
       const blocks: Block[] = []
       for (let i = 0; i < 1_000_000; i++) {
-        blocks.push({ number: i, hash: Hash256.fake(i.toString()) })
+        blocks.push({ number: i, hash })
       }
 
       const blockRange = new BlockRange(blocks)
