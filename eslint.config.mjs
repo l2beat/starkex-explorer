@@ -87,6 +87,20 @@ export default tseslint.config(
     },
   },
   {
+    // The e2e harness is plain JavaScript so it runs without a build step.
+    // Callbacks passed to page.evaluate run in the browser.
+    files: ['packages/e2e/**/*.{mjs,cjs}'],
+    extends: [js.configs.recommended],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser },
+    },
+    plugins: { 'simple-import-sort': simpleImportSort },
+    rules: {
+      'simple-import-sort/imports': 'error',
+      'no-empty': ['error', { allowEmptyCatch: true }],
+    },
+  },
+  {
     // Branded primitives (e.g. `interface StarkKey extends String`) are deliberate.
     files: ['packages/types/src/**/*.ts'],
     rules: {
