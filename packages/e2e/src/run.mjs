@@ -12,6 +12,7 @@ import {
   createWriteStream,
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -79,8 +80,8 @@ let interrupted
 
 async function main() {
   installSignalHandlers()
-  rmSync(OUT, { recursive: true, force: true })
   mkdirSync(OUT, { recursive: true })
+  removePreviousOutputs()
   let exitCode = 1
   try {
     await preflight()
@@ -641,7 +642,9 @@ const KNOWN_ISSUES = [
       'UserTransactionRepository.getByStarkKey builds `type IN (...) AND stark_key_a = X OR stark_key_b = X` ' +
       '(no grouping), so for the counterparty of a forced trade getPerpetualEscapables receives the ForcedTrade ' +
       'row as a VerifyEscape and crashes on data.positionId: /users/<starkKeyB> and /users/<starkKeyB>/assets return 500.',
+    // Bob only becomes a counterparty in the forcedTrade scenario.
     matches: (path, r) =>
+      report.scenarios.forcedTrade?.status === 'pass' &&
       r.status === 500 &&
       new RegExp(`^/users/${KEYS.bob.starkKey}(/assets)?$`).test(path),
   },
@@ -793,6 +796,7 @@ async function newUserContext(name, { connect = false } = {}) {
     wallet.handle(request)
   )
   await context.addInitScript(WALLET_INIT_SCRIPT)
+  await blankOutsideImages(context)
   const page = await context.newPage()
   instrumentPage(page)
   if (connect) {
@@ -808,6 +812,24 @@ async function newUserContext(name, { connect = false } = {}) {
   }
   return { name, context, page, wallet }
 }
+
+// Asset icons come from dydx.trade and some images from Contentful. Serving a
+// blank image instead keeps a third-party outage from failing the run.
+async function blankOutsideImages(context) {
+  const appOrigin = new URL(APP_URL).origin
+  await context.route(
+    (url) => url.origin !== appOrigin,
+    (route) =>
+      route.request().resourceType() === 'image'
+        ? route.fulfill({ contentType: 'image/gif', body: BLANK_GIF })
+        : route.continue()
+  )
+}
+
+const BLANK_GIF = Buffer.from(
+  'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
+  'base64'
+)
 
 function connectedUser(name) {
   return newUserContext(name, { connect: true })
@@ -1054,7 +1076,14 @@ async function startTestnet() {
     },
     { timeout: 180_000, what: 'initial 3 state transitions' }
   )
-  report.hooks = await fetchJson(`${CONTROL_URL}/status`)
+  // The testnet starts its tick interval just after the third update is mined.
+  report.hooks = await waitFor(
+    async () => {
+      const status = await fetchJson(`${CONTROL_URL}/status`)
+      return status.tickControl ? status : undefined
+    },
+    { timeout: 10_000, what: 'the testnet tick interval' }
+  ).catch(() => fetchJson(`${CONTROL_URL}/status`))
   assertHooksEngaged(report.hooks)
   log(`testnet ready: chain ${chainId}, hooks ${JSON.stringify(report.hooks)}`)
 }
@@ -1356,6 +1385,16 @@ function stringifyArg(v) {
 
 // #endregion
 // #region Output
+
+// Only our own files: --out may point at a directory that holds other things.
+function removePreviousOutputs() {
+  const ours =
+    /^(report\.json|pages|testnet\.log|backend\.log|failure-.*\.png)$/
+  for (const name of readdirSync(OUT)) {
+    if (ours.test(name))
+      rmSync(join(OUT, name), { recursive: true, force: true })
+  }
+}
 
 function writeOutputs() {
   report.finishedAt = new Date().toISOString()

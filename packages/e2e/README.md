@@ -30,7 +30,8 @@ pnpm test:e2e
 Ports 8545 (testnet RPC), 8547 (testnet control) and 3401 (backend) must be
 free, so stop a running `pnpm dev` testnet first. Run `pnpm test:e2e --help`
 for the options; `--scenarios smoke,connect` runs a subset and `--headed` shows
-the browser. Each run creates and drops its own database.
+the browser (it needs the full Chromium:
+`pnpm --filter @explorer/e2e exec playwright install chromium`). Each run creates and drops its own database.
 
 Results go to `packages/e2e/out`: `report.json` (status, timings and details
 per scenario, plus every wallet request), `pages/*.html` (the HTML of every
