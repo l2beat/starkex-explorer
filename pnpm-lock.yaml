@@ -272,8 +272,8 @@ importers:
         specifier: ^15.7.1
         version: 15.7.1(koa@3.3.0)(supports-color@8.1.1)
       '@l2beat/backend-tools':
-        specifier: ^0.5.2
-        version: 0.5.2
+        specifier: 0.3.0-canary.20230802T090238
+        version: 0.3.0-canary.20230802T090238
       '@types/koa':
         specifier: ^3.0.3
         version: 3.0.3
@@ -406,8 +406,8 @@ importers:
   packages/escape-hatch-test:
     dependencies:
       '@l2beat/backend-tools':
-        specifier: ^0.5.2
-        version: 0.5.2
+        specifier: 0.3.0-canary.20230802T090238
+        version: 0.3.0-canary.20230802T090238
       ethers:
         specifier: ^5.8.0
         version: 5.8.0
@@ -1050,8 +1050,8 @@ packages:
     peerDependencies:
       koa: ^2.0.0 || ^3.0.0
 
-  '@l2beat/backend-tools@0.5.2':
-    resolution: {integrity: sha512-eJhk2FXAVbBOSI4UjVNnrtGk/+6vETTsEcIsqkp7/isxx7Vrfkedoup6u8YvMQ8RFCacXCb3yJkW79/50IVHeQ==}
+  '@l2beat/backend-tools@0.3.0-canary.20230802T090238':
+    resolution: {integrity: sha512-7EkMQcHJJVLsrn0aiTI7WqnVn7MzoNtvzDijXDQMAy+jQczOTSz/kWiVpyFvSg+SdFcGTPeKWtIu16tpEkvg+g==}
 
   '@noble/hashes@1.8.0':
     resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
@@ -4096,7 +4096,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@l2beat/backend-tools@0.5.2':
+  '@l2beat/backend-tools@0.3.0-canary.20230802T090238':
     dependencies:
       chalk: 4.1.2
       dotenv: 16.6.1

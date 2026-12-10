@@ -12,11 +12,11 @@
     "lint:fix": "pnpm lint --fix",
     "typecheck": "tsc --noEmit",
     "test-escape": "mocha",
-    "startfork": "scripts/startfork.sh",
+    "startfork": "node --env-file-if-exists=.env scripts/startfork.mjs",
     "fork": "node -r esbuild-register src/cli.ts"
   },
   "dependencies": {
-    "@l2beat/backend-tools": "^0.5.2",
+    "@l2beat/backend-tools": "0.3.0-canary.20230802T090238",
     "ethers": "^5.8.0"
   }
 }

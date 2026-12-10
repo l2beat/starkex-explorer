@@ -17,10 +17,9 @@ To run or develop the testnet you need to install and build its dependencies. Yo
 ```
 pnpm install
 pnpm build
-pnpm --filter @explorer/testnet build
 ```
 
-The root `pnpm build` skips the testnet; the last command compiles its contracts. `pnpm dev` starts a local chain with [anvil](https://getfoundry.sh), so Foundry needs to be installed.
+`pnpm dev` starts a local chain with [anvil](https://getfoundry.sh), so Foundry needs to be installed.
 
 Assuming that you already have set up backend before, you should create a separate database for using testnet.
 

@@ -1,4 +1,3 @@
-import { LogEntry } from '@l2beat/backend-tools'
 import { Context } from 'koa'
 import Rollbar from 'rollbar'
 
@@ -21,15 +20,6 @@ export function reportError(...args: any[]): void {
 export function reportCriticalError(...args: any[]): void {
   // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
   rollbar?.critical(...args)
-}
-
-export function reportLoggedError(entry: LogEntry): void {
-  const report = entry.level === 'CRITICAL' ? reportCriticalError : reportError
-  report(...[entry.message, entry.error, entry.parameters].filter(isDefined))
-}
-
-function isDefined<T>(value: T | undefined): value is T {
-  return value !== undefined
 }
 
 export function handleServerError(error: Error, ctx: Context) {
