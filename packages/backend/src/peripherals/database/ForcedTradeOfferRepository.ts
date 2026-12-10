@@ -151,9 +151,9 @@ export class ForcedTradeOfferRepository extends BaseRepository {
   async add(record: RecordCandidate): Promise<Record['id']> {
     const row = toRowCandidate(record)
     const knex = await this.knex()
-    const [result] = (await knex('forced_trade_offers')
+    const [result]: { id: number }[] = await knex('forced_trade_offers')
       .insert(row)
-      .returning('id')) as { id: number }[]
+      .returning('id')
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     return result!.id
   }
@@ -208,9 +208,8 @@ export class ForcedTradeOfferRepository extends BaseRepository {
 
   async getInitialAssetIds(): Promise<AssetId[]> {
     const knex = await this.knex()
-    const rowIds = await this.getInitialQuery(knex).distinct(
-      'synthetic_asset_id'
-    )
+    const rowIds =
+      await this.getInitialQuery(knex).distinct('synthetic_asset_id')
     return rowIds.map((x) => x.synthetic_asset_id).map(AssetId)
   }
 

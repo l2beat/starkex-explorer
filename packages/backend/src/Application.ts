@@ -99,11 +99,7 @@ import { AvailabilityGatewayClient } from './peripherals/starkware/AvailabilityG
 import { FeederGatewayClient } from './peripherals/starkware/FeederGatewayClient'
 import { FetchClient } from './peripherals/starkware/FetchClient'
 import { LiveL2TransactionClient } from './peripherals/starkware/LiveL2TransactionClient'
-import {
-  handleServerError,
-  reportCriticalError,
-  reportError,
-} from './tools/ErrorReporter'
+import { handleServerError, reportLoggedError } from './tools/ErrorReporter'
 
 export class Application {
   start: () => Promise<void>
@@ -113,8 +109,7 @@ export class Application {
 
     const logger = new Logger({
       ...config.logger,
-      reportError,
-      reportCriticalError,
+      reportError: reportLoggedError,
     })
 
     const clock = new Clock()
@@ -252,9 +247,7 @@ export class Application {
 
     let syncService: IDataSyncService
     let stateUpdater:
-      | SpotValidiumUpdater
-      | PerpetualValidiumUpdater
-      | PerpetualRollupUpdater
+      SpotValidiumUpdater | PerpetualValidiumUpdater | PerpetualRollupUpdater
     let stateTransitionCollector: IStateTransitionCollector
 
     const feederGatewayClient = config.starkex.l2Transactions.enabled

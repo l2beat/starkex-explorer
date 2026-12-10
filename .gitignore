@@ -10,11 +10,7 @@ build
 # Logs
 logs
 *.log
-yarn-debug.log*
-yarn-error.log*
-
-# Yarn integrity
-.yarn-integrity
+pnpm-debug.log*
 
 # Diagnostic reports
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json

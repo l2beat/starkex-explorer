@@ -21,8 +21,7 @@ export interface PreprocessedStateDetailsRecord {
   cumulativeL2TransactionsStatistics?: PreprocessedL2TransactionsStatistics
 }
 
-export interface PreprocessedStateDetailsRecordWithL2TransactionsStatistics
-  extends PreprocessedStateDetailsRecord {
+export interface PreprocessedStateDetailsRecordWithL2TransactionsStatistics extends PreprocessedStateDetailsRecord {
   l2TransactionsStatistics: PreprocessedL2TransactionsStatistics
   cumulativeL2TransactionsStatistics: PreprocessedL2TransactionsStatistics
 }

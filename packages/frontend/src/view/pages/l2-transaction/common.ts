@@ -8,7 +8,7 @@ import { Timestamp } from '@explorer/types'
 import { StatusType } from '../../components/StatusBadge'
 
 export interface PerpetualTransactionDetailsProps<
-  T extends PerpetualL2TransactionData['type']
+  T extends PerpetualL2TransactionData['type'],
 > {
   transactionId: number
   stateUpdateId: number | undefined
@@ -18,7 +18,8 @@ export interface PerpetualTransactionDetailsProps<
 }
 
 export interface PerpetualL2TransactionEntry<
-  T extends PerpetualL2TransactionData['type'] = PerpetualL2TransactionData['type']
+  T extends PerpetualL2TransactionData['type'] =
+    PerpetualL2TransactionData['type'],
 > {
   transactionId: number
   data: Extract<PerpetualL2TransactionData, { type: T }>

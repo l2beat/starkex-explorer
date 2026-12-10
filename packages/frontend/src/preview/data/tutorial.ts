@@ -1,6 +1,5 @@
 import { HomeTutorialEntry } from '../../view'
 
-/* eslint-disable no-useless-escape */
 export const tutorial = `<h1 id="h1-heading-8"><a class="Heading-Title" href="#h1-heading-8">h1 Heading</a></h1>
 <h2 id="h2-heading"><a class="Heading-Title" href="#h2-heading">h2 Heading</a></h2>
 <h3 id="h3-heading"><a class="Heading-Title" href="#h3-heading">h3 Heading</a></h3>

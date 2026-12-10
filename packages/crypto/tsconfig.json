@@ -1,6 +1,8 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "outDir": "build"
+    "rootDir": "src",
+    "outDir": "build",
+    "tsBuildInfoFile": "build/tsconfig.tsbuildinfo"
   }
 }

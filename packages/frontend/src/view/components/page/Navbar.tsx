@@ -88,11 +88,7 @@ export function Navbar({
 }
 
 export type NavItem =
-  | 'Home'
-  | 'Transactions'
-  | 'State updates'
-  | 'Forced transactions'
-  | 'Offers'
+  'Home' | 'Transactions' | 'State updates' | 'Forced transactions' | 'Offers'
 
 const getNavItems = (showL2Transactions: boolean) => {
   const items: { href: string; title: NavItem; previewHref?: string }[] = [
@@ -126,7 +122,7 @@ function NavLinks({
   return (
     <div className="NavLinks absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 transform items-center transition-opacity xl:flex">
       {navItems.map((item) => {
-        const href = isPreview ? item.previewHref ?? item.href : item.href
+        const href = isPreview ? (item.previewHref ?? item.href) : item.href
         const isSelected = item.previewHref === path || item.href === path
         return (
           <NavLink

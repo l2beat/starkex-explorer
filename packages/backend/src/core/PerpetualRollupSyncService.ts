@@ -42,9 +42,8 @@ export class PerpetualRollupSyncService implements IDataSyncService {
     const stateTransitionRecords =
       await this.perpetualRollupStateTransitionCollector.collect(blockRange)
 
-    const userRegistrations = await this.userRegistrationCollector.collect(
-      blockRange
-    )
+    const userRegistrations =
+      await this.userRegistrationCollector.collect(blockRange)
 
     await this.userTransactionCollector.collect(blockRange)
     await this.withdrawalAllowedCollector.collect(blockRange)

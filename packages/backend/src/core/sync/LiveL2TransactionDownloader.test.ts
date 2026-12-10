@@ -41,14 +41,12 @@ const fakeParseError: UnsuccessfullyParsedL2Transaction = {
       {
         code: 'invalid_type',
         expected: 'object',
-        received: 'undefined',
         path: ['tx'],
         message: 'Required',
       },
       {
         code: 'invalid_type',
         expected: 'number',
-        received: 'undefined',
         path: ['tx_id'],
         message: 'Required',
       },

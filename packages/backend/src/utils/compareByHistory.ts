@@ -1,7 +1,7 @@
 import { Timestamp } from '@explorer/types'
 
 export function compareByHistory<
-  T extends { history: { timestamp: Timestamp }[] }
+  T extends { history: { timestamp: Timestamp }[] },
 >(a: T, b: T) {
   const maxComparisons = Math.max(a.history.length, b.history.length)
   for (let i = 0; i < maxComparisons; i++) {

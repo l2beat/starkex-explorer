@@ -61,7 +61,7 @@ export class KeyValueStore extends BaseRepository {
   ): Promise<ValueForKey<K> | undefined> {
     const knex = await this.knex(trx)
     const row = await knex('key_values').where({ key }).first()
-    return row ? (toRecord(row).value as ValueForKey<K>) : undefined
+    return (row ? toRecord(row).value : undefined) as ValueForKey<K> | undefined
   }
 
   async addOrUpdate<K extends KeyValueRecord>(

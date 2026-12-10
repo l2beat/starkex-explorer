@@ -26,15 +26,13 @@ type ParsedL2TransactionInfo =
 
 const PerpetualLiveL2TransactionResponseTransaction = z.object({
   apex_id: z.number(),
-  tx_info: z.string().transform((payload) => {
+  tx_info: z.string().transform((payload): ParsedL2TransactionInfo => {
     const parsed = PerpetualLiveL2TransactionResponseTransactionInfo.safeParse(
       JSON.parse(payload)
     )
-    return (
-      parsed.success
-        ? { ...parsed.data, parseError: undefined }
-        : { parseError: { errors: parsed.error.errors, payload } }
-    ) as ParsedL2TransactionInfo
+    return parsed.success
+      ? { ...parsed.data, parseError: undefined }
+      : { parseError: { errors: parsed.error.issues, payload } }
   }),
   time_created: z.number(),
 })

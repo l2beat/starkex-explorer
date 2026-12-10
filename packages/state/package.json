@@ -6,25 +6,24 @@
   "types": "build/index.d.ts",
   "sideEffects": false,
   "engines": {
-    "node": "^16.0.0",
-    "yarn": ">=1.22.0"
+    "node": "24.x"
   },
   "scripts": {
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
-    "lint": "eslint --ext .ts --max-warnings 0 src",
-    "lint:fix": "yarn lint --fix",
+    "lint": "eslint --max-warnings 0 src",
+    "lint:fix": "pnpm lint --fix",
     "typecheck": "tsc --noEmit",
     "build": "tsc",
     "clean": "rm -rf build",
     "test": "mocha"
   },
   "dependencies": {
-    "@explorer/crypto": "*",
-    "@explorer/encoding": "*",
-    "@explorer/types": "*",
-    "@types/lodash": "^4.14.182",
-    "lodash": "^4.17.21"
+    "@explorer/crypto": "workspace:*",
+    "@explorer/encoding": "workspace:*",
+    "@explorer/types": "workspace:*",
+    "@types/lodash": "^4.17.28",
+    "lodash": "^4.18.1"
   },
   "devDependencies": {}
 }

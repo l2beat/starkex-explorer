@@ -154,7 +154,7 @@ export class StateUpdateRepository extends BaseRepository {
       forced_transactions_count: number
     }
     const knex = await this.knex()
-    const rows = (await knex('state_updates')
+    const rows: Row[] = await knex('state_updates')
       .orderBy('timestamp', 'desc')
       .offset(offset)
       .limit(limit)
@@ -171,7 +171,7 @@ export class StateUpdateRepository extends BaseRepository {
         'timestamp',
         knex.raw('count(distinct position_id) as position_count'),
         knex.raw('count(distinct hash) as forced_transactions_count')
-      )) as Row[]
+      )
 
     return rows.map((row) => ({
       id: row.id,

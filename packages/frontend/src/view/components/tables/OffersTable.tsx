@@ -40,7 +40,6 @@ export interface OfferEntry {
     | 'EXPIRED'
     | 'MINED'
     | 'INCLUDED'
-    | 'EXPIRED'
     | 'REVERTED'
   type?: 'BUY' | 'SELL'
   role?: 'MAKER' | 'TAKER'

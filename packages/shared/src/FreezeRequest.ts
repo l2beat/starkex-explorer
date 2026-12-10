@@ -42,13 +42,13 @@ export function decodeForcedWithdrawalFreezeRequest(
       'freezeRequest',
       data
     )
-    /* eslint-disable @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access,@typescript-eslint/no-unsafe-call  */
+    /* eslint-disable @typescript-eslint/no-unsafe-argument  */
     return {
       starkKey: StarkKey.from(decoded.starkKey),
       positionId: BigInt(decoded.vaultId),
       quantizedAmount: BigInt(decoded.quantizedAmount),
     }
-    /* eslint-enable @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access,@typescript-eslint/no-unsafe-call  */
+    /* eslint-enable @typescript-eslint/no-unsafe-argument  */
   } catch {
     return
   }
@@ -137,12 +137,12 @@ export function decodeFullWithdrawalFreezeRequest(data: string) {
       'freezeRequest',
       data
     )
-    /* eslint-disable @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access,@typescript-eslint/no-unsafe-call  */
+    /* eslint-disable @typescript-eslint/no-unsafe-argument  */
     return {
       starkKey: StarkKey.from(decoded.ownerKey),
       vaultId: BigInt(decoded.vaultId),
     }
-    /* eslint-enable @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access,@typescript-eslint/no-unsafe-call  */
+    /* eslint-enable @typescript-eslint/no-unsafe-argument  */
   } catch {
     return
   }

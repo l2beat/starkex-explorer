@@ -25,8 +25,7 @@ import {
 } from './schema/PerpetualLiveL2TransactionResponse'
 
 export type PerpetualL2Transaction =
-  | SuccessfullyParsedL2Transaction
-  | UnsuccessfullyParsedL2Transaction
+  SuccessfullyParsedL2Transaction | UnsuccessfullyParsedL2Transaction
 
 export interface SuccessfullyParsedL2Transaction {
   parsedSuccessfully: true // discriminating field
@@ -47,18 +46,18 @@ export function toPerpetualL2Transactions(
 ): PerpetualL2Transaction[] {
   return response.txs.map((tx) =>
     tx.tx_info.parseError === undefined
-      ? ({
+      ? {
           parsedSuccessfully: true,
           thirdPartyId: tx.apex_id,
           transactionId: tx.tx_info.tx_id,
           transaction: toPerpetualL2TransactionData(tx.tx_info.tx),
           timestamp: Timestamp.fromSeconds(tx.time_created),
-        } as SuccessfullyParsedL2Transaction)
-      : ({
+        }
+      : {
           parsedSuccessfully: false,
           thirdPartyId: tx.apex_id,
           parseError: tx.tx_info.parseError,
-        } as UnsuccessfullyParsedL2Transaction)
+        }
   )
 }
 
@@ -260,6 +259,7 @@ export function toPerpetualMultiTransaction(
 
 export function toPerpetualOrderType(orderType: OrderTypeResponse) {
   switch (orderType) {
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- guards against order types the API adds later
     case 'LIMIT_ORDER_WITH_FEES':
       return 'LimitOrderWithFees' as const
     default:

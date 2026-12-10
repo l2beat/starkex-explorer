@@ -2,23 +2,23 @@
 
 ## Scripts
 
-- `yarn build` - build the application
-- `yarn start` - start the built application
-- `yarn dev` - start the application using _eslint-register_
-- `yarn format` - check if formatting is correct with prettier
-- `yarn format:fix` - run prettier automatic formatter
-- `yarn lint` - check if the code satisfies the eslint configuration
-- `yarn lint:fix` - run eslint automatic fixer
-- `yarn typecheck` - check if the code satisfies the typescript compiler
-- `yarn test` - run tests
+- `pnpm build` - build the application
+- `pnpm start` - start the built application
+- `pnpm dev` - start the application using _esbuild-register_
+- `pnpm format` - check if formatting is correct with prettier
+- `pnpm format:fix` - run prettier automatic formatter
+- `pnpm lint` - check if the code satisfies the eslint configuration
+- `pnpm lint:fix` - run eslint automatic fixer
+- `pnpm typecheck` - check if the code satisfies the typescript compiler
+- `pnpm test` - run tests
 
 ## Setup
 
 To run or develop the backend you need to install and build its dependencies. You can do it by running the following commands in the repository root:
 
 ```
-yarn
-yarn build
+pnpm install
+pnpm build
 ```
 
 After the nodejs dependencies have been installed you should also install a Postgres database. The recommended way is through docker using the commands below.
@@ -46,8 +46,8 @@ You can configure the behavior of the app with the following environment variabl
 
 - `STARKEX_INSTANCE` - Mode in which the explorer is started (`dydx-mainnet | dydx-local | gammax-goerli | myria-goerli`) If you want to start it in `gammax-goerli` mode you will also need to provide `GAMMAX_AG_SERVER_CERTIFICATE`, `GAMMAX_AG_USER_CERTIFICATE`, `GAMMAX_AG_USER_KEY` and `GAMMAX_AG_URL` environment variables. Replace `GAMMAX` with `MYRIA` for `myria-goerli` environment variables
 - `DATABASE_URL` - Database url used in production deployment
-- `LOCAL_DB_URL` - Database url used in `yarn start`
-- `TEST_DB_URL` - Database url used in `yarn test`
+- `LOCAL_DB_URL` - Database url used in `pnpm start`
+- `TEST_DB_URL` - Database url used in `pnpm test`
 - `LOG_LEVEL` - Integer specifying the log level (`0 | 1 | 2 | 3`). See `src/tools/Logger.ts`
 - `PORT` - The port on which the application exposes the api
 - `IP_RATE_LIMIT_PER_MINUTE` - Maximum number of page `GET` requests per minute per IP (`0` disables the limiter)

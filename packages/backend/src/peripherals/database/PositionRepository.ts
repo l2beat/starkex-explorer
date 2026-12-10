@@ -72,7 +72,6 @@ export class PositionRepository extends BaseRepository {
         knex.raw('array_agg(row_to_json(prices)) as prices')
       )
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     return rows.map((r) => {
       return {
         // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
@@ -199,12 +198,10 @@ export function toPositionRow(
   record: PositionRecord,
   stateUpdateId: number
 ): PositionRow {
-  const balances = record.balances.map(
-    (x): AssetBalanceJson => ({
-      asset_id: x.assetId.toString(),
-      balance: x.balance.toString(),
-    })
-  )
+  const balances = record.balances.map((x): AssetBalanceJson => ({
+    asset_id: x.assetId.toString(),
+    balance: x.balance.toString(),
+  }))
 
   return {
     state_update_id: stateUpdateId,

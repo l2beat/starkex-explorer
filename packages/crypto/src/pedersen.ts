@@ -1,9 +1,9 @@
 import { PedersenHash } from '@explorer/types'
-import workerpool from 'workerpool'
+import { pool as createPool } from 'workerpool'
 
-const pool = workerpool.pool(
-  require.resolve('@explorer/crypto/worker/worker.js')
-)
+// A relative path, because pnpm does not link a package into its own
+// node_modules, so `@explorer/crypto/...` does not resolve from here.
+const pool = createPool(require.resolve('../worker/worker.js'))
 
 export async function pedersen(
   a: PedersenHash,

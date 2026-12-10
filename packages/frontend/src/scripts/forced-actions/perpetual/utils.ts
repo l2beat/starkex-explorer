@@ -47,7 +47,6 @@ export function parseCurrencyInput(
     if (!fraction || fraction.length <= decimals) {
       return (
         BigInt(integer ?? 0) * 10n ** BigInt(decimals) +
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
         BigInt((fraction ?? '').padEnd(decimals, '0'))
       )
     }

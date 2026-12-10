@@ -239,7 +239,6 @@ describe(StateUpdater.name, () => {
 
       const userTransactionRepository = mockObject<UserTransactionRepository>({
         async getNotIncluded() {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           return transactions as UserTransactionRecord<any>[]
         },
       })
@@ -317,7 +316,6 @@ describe(StateUpdater.name, () => {
 
       const userTransactionRepository = mockObject<UserTransactionRepository>({
         async getNotIncluded() {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           return transactions as UserTransactionRecord<any>[]
         },
       })
@@ -367,7 +365,7 @@ describe(StateUpdater.name, () => {
           update: async () =>
             ({
               hash: async () => PedersenHash.fake('1234'),
-            } as unknown as MerkleTree<PositionLeaf>),
+            }) as unknown as MerkleTree<PositionLeaf>,
         })
       )
 

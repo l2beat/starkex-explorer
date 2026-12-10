@@ -23,9 +23,8 @@ export class ForcedActionController {
     givenUser: Partial<UserDetails>,
     vaultId: bigint
   ): Promise<ControllerResult> {
-    const context = await this.pageContextService.getPageContextWithUser(
-      givenUser
-    )
+    const context =
+      await this.pageContextService.getPageContextWithUser(givenUser)
 
     if (!context) {
       return {
@@ -77,9 +76,8 @@ export class ForcedActionController {
     positionId: bigint,
     assetId: AssetId
   ): Promise<ControllerResult> {
-    const context = await this.pageContextService.getPageContextWithUser(
-      givenUser
-    )
+    const context =
+      await this.pageContextService.getPageContextWithUser(givenUser)
 
     if (!context) {
       return {
@@ -137,9 +135,8 @@ export class ForcedActionController {
     positionId: bigint,
     assetId: AssetId
   ): Promise<ControllerResult> {
-    const context = await this.pageContextService.getPageContextWithUser(
-      givenUser
-    )
+    const context =
+      await this.pageContextService.getPageContextWithUser(givenUser)
 
     if (!context) {
       return {

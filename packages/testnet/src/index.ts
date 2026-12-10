@@ -7,7 +7,7 @@ import {
 } from '../build/typechain/Perpetual'
 import { ALICE_STARK_KEY, BOB_STARK_KEY, CHARLIE_STARK_KEY } from './constants'
 import { deployContracts } from './deployContracts'
-import { setupGanache } from './setupGanache'
+import { setupAnvil } from './setupAnvil'
 import { setupWallets } from './setupWallets'
 import { Simulation } from './Simulation'
 import { StateUpdater } from './StateUpdater'
@@ -18,7 +18,7 @@ main().catch((e) => {
 })
 
 async function main() {
-  const { provider } = await setupGanache()
+  const { provider } = await setupAnvil()
   const wallets = setupWallets(provider)
   const contracts = await deployContracts(wallets.deployer)
 

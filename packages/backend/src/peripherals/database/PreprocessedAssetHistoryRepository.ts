@@ -8,7 +8,7 @@ import { BaseRepository } from './shared/BaseRepository'
 import { Database } from './shared/Database'
 
 export interface PreprocessedAssetHistoryRecord<
-  T extends AssetHash | AssetId = AssetHash | AssetId
+  T extends AssetHash | AssetId = AssetHash | AssetId,
 > {
   historyId: number
   stateUpdateId: number
@@ -26,7 +26,7 @@ export interface PreprocessedAssetHistoryRecord<
 }
 
 export class PreprocessedAssetHistoryRepository<
-  T extends AssetHash | AssetId = AssetHash | AssetId
+  T extends AssetHash | AssetId = AssetHash | AssetId,
 > extends BaseRepository {
   private toAssetType: (value: string) => T
 

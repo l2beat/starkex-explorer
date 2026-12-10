@@ -41,7 +41,7 @@ export function Page(props: Props) {
           props.title
         )}
         url={combineUrl(
-          props.baseUrl ?? isDydx
+          (props.baseUrl ?? isDydx)
             ? 'https://explorer.dydx.exchange'
             : `https://${props.context.instanceName.toLowerCase()}.l2beat.com`,
           props.path

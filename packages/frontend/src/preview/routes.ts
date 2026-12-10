@@ -1,4 +1,4 @@
-/* eslint-disable import/no-extraneous-dependencies */
+/* eslint-disable import-x/no-extraneous-dependencies */
 import { PageContext, PageContextWithUser, UserDetails } from '@explorer/shared'
 import {
   AssetHash,
@@ -9,7 +9,7 @@ import {
   StarkKey,
   Timestamp,
 } from '@explorer/types'
-import Router from '@koa/router'
+import { Router } from '@koa/router'
 import { randomInt } from 'crypto'
 import Koa from 'koa'
 

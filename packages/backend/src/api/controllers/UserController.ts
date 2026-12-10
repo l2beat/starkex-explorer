@@ -84,8 +84,7 @@ export class UserController {
     private readonly preprocessedUserL2TransactionsStatisticsRepository: PreprocessedUserL2TransactionsStatisticsRepository,
     private readonly vaultRepository: VaultRepository,
     private readonly excludeL2TransactionTypes:
-      | L2TransactionTypesToExclude
-      | undefined,
+      L2TransactionTypesToExclude | undefined,
     private readonly exchangeAddress: EthereumAddress,
     private readonly stateUpdater: StateUpdater,
     private readonly stateUpdateRepository: StateUpdateRepository
@@ -124,9 +123,8 @@ export class UserController {
   async getUserRecoverPage(
     givenUser: Partial<UserDetails>
   ): Promise<ControllerResult> {
-    const context = await this.pageContextService.getPageContextWithUser(
-      givenUser
-    )
+    const context =
+      await this.pageContextService.getPageContextWithUser(givenUser)
 
     if (!context) {
       return {
@@ -373,7 +371,7 @@ export class UserController {
       positionValue: positionValues?.positionValue
         ? positionValues.positionValue / 10000n
         : undefined,
-      totalAssets: hideAllAssets ? 0 : userStatistics?.assetCount ?? 0,
+      totalAssets: hideAllAssets ? 0 : (userStatistics?.assetCount ?? 0),
       balanceChanges: balanceChangesEntries,
       totalBalanceChanges: userStatistics?.balanceChangeCount ?? 0,
       transactions,
@@ -391,9 +389,8 @@ export class UserController {
       return { fundingPayments: {}, positionValue: undefined }
     }
 
-    const merkleProof = await this.stateUpdater.generateMerkleProof(
-      positionOrVaultId
-    )
+    const merkleProof =
+      await this.stateUpdater.generateMerkleProof(positionOrVaultId)
 
     const latestStateUpdate = await this.stateUpdateRepository.findLast()
     if (!latestStateUpdate) {
@@ -709,8 +706,8 @@ function toUserAssetEntry(
       asset.assetHashOrId === collateralAssetId
         ? asset.balance / 10000n // TODO: use the correct decimals
         : assetPrice !== undefined
-        ? getAssetValueUSDCents(asset.balance, assetPrice.price)
-        : undefined,
+          ? getAssetValueUSDCents(asset.balance, assetPrice.price)
+          : undefined,
     fundingPayment:
       positionValue !== undefined ? positionValue / 10000n : undefined,
     vaultOrPositionId: asset.positionOrVaultId.toString(),

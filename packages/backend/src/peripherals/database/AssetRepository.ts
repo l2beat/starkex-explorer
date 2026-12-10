@@ -152,9 +152,9 @@ function toAssetDetailsRow(record: AssetDetails): AssetDetailsRow {
     address: 'address' in record ? record.address.toString() : null,
     name: record.name ?? null,
     symbol: record.symbol ?? null,
-    decimals: 'decimals' in record ? record.decimals ?? null : null,
+    decimals: 'decimals' in record ? (record.decimals ?? null) : null,
     token_id: 'tokenId' in record ? record.tokenId.toString() : null,
-    uri: 'uri' in record ? record.uri ?? null : null,
+    uri: 'uri' in record ? (record.uri ?? null) : null,
     minting_blob: 'mintingBlob' in record ? record.mintingBlob : null,
     contract_error: JSON.stringify(record.contractError),
   }

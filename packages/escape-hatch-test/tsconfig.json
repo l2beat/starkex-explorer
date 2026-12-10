@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "build",
-    "declaration": false,
-    "declarationMap": false
-  }
+    "noEmit": true
+  },
+  "include": ["src", "test"]
 }

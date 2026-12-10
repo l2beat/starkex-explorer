@@ -45,8 +45,7 @@ export class HomeController {
     private readonly l2TransactionRepository: L2TransactionRepository,
     private readonly preprocessedStateDetailsRepository: PreprocessedStateDetailsRepository,
     private readonly excludeL2TransactionTypes:
-      | L2TransactionTypesToExclude
-      | undefined
+      L2TransactionTypesToExclude | undefined
   ) {}
 
   async getHomePage(

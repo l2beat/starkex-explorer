@@ -1,104 +1,102 @@
 # Escape Hatch Test
 
+Exercises the dYdX escape hatch (forced withdrawal → freeze → `verifyEscape` → `escape` → `withdraw`) on a local [anvil](https://getfoundry.sh) fork of Ethereum mainnet.
+
+## Requirements
+
+- [Foundry](https://getfoundry.sh) (`anvil` on your `PATH`)
+- `JSON_RPC_URL` pointing at an **archive** mainnet node. Public ones that worked in December 2026: `https://eth-mainnet.public.blastapi.io`, `https://rpc.mevblocker.io`.
+
 ## Scripts
 
-- `yarn test` - run automated tests
-- `yarn startfork BLOCK_NUMBER` - start a local Ethereum node with a forked mainnet at a specific block
-- `yarn console` - connect to a local forked network, can be used to run arbitary commands on the node (see `packages/escape-hatch-test/src/utils.ts` for all available commands)
-
-## Setup
-
-```bash
-yarn install
-yarn build
-```
-
-## Where to find exchange addresses?
-Check out all config files in `packages/backend/src/config/starkex` directory for all needed addresses.
+- `pnpm test-escape` - run the automated test. It starts its own anvil fork on port 8555.
+- `pnpm startfork BLOCK_NUMBER [anvil args]` - start a local anvil fork of mainnet at a specific block on port 8545, for example `pnpm startfork 17605965 --host 0.0.0.0`.
+- `pnpm fork <command>` - drive the running fork (impersonate, set balances, mine the grace period, freeze…). Run it without a command to list the commands; see `src/ForkUtils.ts`.
 
 ## Environment variables
-    
+
+Copy `.env.example` to `.env`. It is prefilled with the dYdX mainnet addresses; the addresses of other exchanges are in `packages/backend/src/config/starkex`.
+
 ```bash
 PERPETUAL_ADDRESS=
 ESCAPE_VERIFIER_ADDRESS=
 JSON_RPC_URL=
+# optional, defaults to http://localhost:8545
+FORK_RPC_URL=
 ```
-`ESCAPE_VERIFIER_ADDRESS` is only needed for automated testing.
 
-## Automated test
-
-Simply run `yarn test-escape` to run the test.
+`ESCAPE_VERIFIER_ADDRESS` is only needed for the automated test.
 
 ## Manual testing with local explorer
 
 > [!IMPORTANT]
 > To test it manually you need to have some funds to escape with on the chosen exchange.
 
-
 1. Check latest block number synced with explorer:
+
 ```sql
 select max(number) from blocks;
 ```
 
-2. Start hardhat node with a forked mainnet at the block number from the previous step:
+2. Start anvil with a forked mainnet at the block number from the previous step:
+
 ```bash
-yarn startfork BLOCK_NUMBER
+pnpm startfork BLOCK_NUMBER
 ```
 
-3. Connect to the hardhat node console:
-```bash
-yarn console
-```
+3. Open another terminal in `packages/escape-hatch-test` for the `pnpm fork` commands below.
 
 4. Go to Metamask, switch to the forked network:
+
 ```
-Network name: Hardhat Fork
+Network name: Anvil Fork
 RPC URL: http://localhost:8545
 Chain ID: 31337
 Currency symbol: ETH
 ```
 
-5. Open terminal with hardhat console and give yourself some ETH to test everything:
+5. Give yourself some ETH to test everything:
+
 ```bash
-await utils.impersonateAccount(ETHEREUM_ADDRESS)
-await utils.setBalanceOf(ETHEREUM_ADDRESS, ETH_AMOUNT)
+pnpm fork impersonate ETHEREUM_ADDRESS
+pnpm fork set-balance ETHEREUM_ADDRESS ETH_AMOUNT
 ```
 
 6. Run local explorer:
+
 - Go to `packages/backend`
-- Run `yarn start:fork`
+- Run `pnpm start:fork`
 - Open `http://localhost:3000` in your browser
 
 7. Right now the explorer should be connected to the forked network. So let's freeze the exchange.
 
-    7.1. Using the UI
-    - Go to the user page and submit a forced withdrawal
-    - Go to the console and run
-        ```bash
-        await utils.mineGracePeriod()
-        ```
-    - It mines 14 days into the future - after this period of not including the withdrawal in the state the exchange can be frozen.
-    - After refresh you should see that the exchange is freezable.
-    - Freeze the exchange by clicking the "Freeze" button.
-    - After refresh you should see that the exchange is frozen.
+   7.1. Using the UI
+   - Go to the user page and submit a forced withdrawal
+   - Run
+     ```bash
+     pnpm fork mine-grace-period
+     ```
+   - It mines 14 days into the future - after this period of not including the withdrawal in the state the exchange can be frozen.
+   - After refresh you should see that the exchange is freezable.
+   - Freeze the exchange by clicking the "Freeze" button.
+   - After refresh you should see that the exchange is frozen.
 
-    7.2. Using the console
-    - Run
-        ```bash
-        await utils.triggerFreezable()
-        ```
-    - After you refresh the page you should see that the exchange is freezable. You can freeze by:
-        ```bash
-        await utils.freeze()
-        ```
-    - After you refresh the page you should see that the exchange is frozen.
+   7.2. Using the command line
+   - Run
+     ```bash
+     pnpm fork trigger-freezable
+     ```
+   - After you refresh the page you should see that the exchange is freezable. You can freeze by:
+     ```bash
+     pnpm fork freeze
+     ```
+   - After you refresh the page you should see that the exchange is frozen.
 
-8. Go to your user page and start escaping. 
+8. Go to your user page and start escaping.
 
-
-
->[!CAUTION]
+> [!CAUTION]
 > Make sure to reset the explorer to a specific block number when you are done with testing.
+
 ```sql
 BEGIN;
     delete from blocks where number > ${blockNumber};

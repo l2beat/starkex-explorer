@@ -23,9 +23,7 @@ export interface FormState {
 }
 
 export type FormAction =
-  | ModifyAmountAction
-  | ModifyPriceAction
-  | ModifyTotalAction
+  ModifyAmountAction | ModifyPriceAction | ModifyTotalAction
 
 interface ModifyAmountAction {
   type: 'ModifyAmount'

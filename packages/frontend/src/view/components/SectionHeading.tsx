@@ -19,7 +19,7 @@ export function SectionHeading(props: SectionHeadingProps) {
       <h2
         className={classNames(
           'text-xl font-semibold leading-tight',
-          props.children && 'flex-1'
+          props.children ? 'flex-1' : undefined
         )}
       >
         {props.title}

@@ -19,7 +19,10 @@ export class JobQueue {
   private inProgress: JobInQueue[] = []
   private lastUpdatedAt = new Date().toISOString()
 
-  constructor(private options: JobQueueOptions, private logger: Logger) {
+  constructor(
+    private options: JobQueueOptions,
+    private logger: Logger
+  ) {
     this.logger = logger.for(this)
   }
 

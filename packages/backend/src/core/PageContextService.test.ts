@@ -145,7 +145,7 @@ describe(PageContextService.name, () => {
             instanceName: spotConfig.starkex.instanceName,
             collateralAsset: fakeCollateralAsset,
             freezeStatus: 'not-frozen',
-          } as const)
+          }) as const
       )
       const context = await pageContextService.getPageContextWithUser({})
 

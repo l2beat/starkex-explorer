@@ -44,8 +44,7 @@ export class StateUpdateController {
     private readonly preprocessedAssetHistoryRepository: PreprocessedAssetHistoryRepository,
     private readonly preprocessedStateDetailsRepository: PreprocessedStateDetailsRepository,
     private readonly excludeL2TransactionTypes:
-      | L2TransactionTypesToExclude
-      | undefined
+      L2TransactionTypesToExclude | undefined
   ) {}
 
   async getStateUpdatePage(

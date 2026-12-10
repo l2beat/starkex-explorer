@@ -13,7 +13,7 @@ import {
 } from './UserTransaction'
 
 export interface UserTransactionRecord<
-  T extends UserTransactionData['type'] = UserTransactionData['type']
+  T extends UserTransactionData['type'] = UserTransactionData['type'],
 > {
   id: number
   transactionHash: Hash256

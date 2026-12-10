@@ -10,6 +10,7 @@ import { makeQuery } from './utils/query'
 
 type UsersInfo = z.infer<typeof UsersInfo>
 const UsersInfo = z.record(
+  z.string(),
   z.object({ starkKey: stringAs(StarkKey), registration: Registration })
 )
 

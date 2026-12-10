@@ -10,8 +10,8 @@ export type StarkexConfig<T extends TradingMode = TradingMode> =
   T extends 'perpetual'
     ? PerpetualRollupConfig | PerpetualValidiumConfig
     : T extends 'spot'
-    ? SpotValidiumConfig
-    : PerpetualRollupConfig | PerpetualValidiumConfig | SpotValidiumConfig
+      ? SpotValidiumConfig
+      : PerpetualRollupConfig | PerpetualValidiumConfig | SpotValidiumConfig
 
 interface BaseConfig<T extends TradingMode, D extends 'rollup' | 'validium'> {
   instanceName: InstanceName

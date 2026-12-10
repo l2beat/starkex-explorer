@@ -112,7 +112,8 @@ function getType(type: string): 'withdrawal' | 'trade' {
 }
 
 interface Row
-  extends ForcedTransactionRow,
+  extends
+    ForcedTransactionRow,
     Omit<TransactionStatusRow, 'block_number' | 'hash'> {
   verified_at: bigint | null
   finalize_sent_at: bigint | null
@@ -320,7 +321,6 @@ export class ForcedTransactionRepository extends BaseRepository {
       hash.toString()
     )) as Row[]
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     return row ? toRecord(row) : undefined
   }
 
@@ -333,7 +333,6 @@ export class ForcedTransactionRepository extends BaseRepository {
       hash.toString()
     )) as Row[]
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     return row ? toRecord(row) : undefined
   }
 

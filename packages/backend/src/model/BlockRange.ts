@@ -31,8 +31,8 @@ export class BlockRange {
         blocks instanceof BlockRange
           ? [...blocks.hashes.entries()]
           : Array.isArray(blocks)
-          ? blocks.map((block) => [block.number, block.hash] as const)
-          : [...blocks.entries()]
+            ? blocks.map((block) => [block.number, block.hash] as const)
+            : [...blocks.entries()]
       entries = entries.filter(
         ([number]) =>
           (start === undefined || number >= start) &&
@@ -44,8 +44,8 @@ export class BlockRange {
         blocks instanceof BlockRange
           ? new Map(blocks.hashes)
           : Array.isArray(blocks)
-          ? new Map(blocks.map((block) => [block.number, block.hash]))
-          : new Map(blocks)
+            ? new Map(blocks.map((block) => [block.number, block.hash]))
+            : new Map(blocks)
     }
 
     if (start === undefined || end === undefined) {
@@ -139,7 +139,7 @@ export class BlockRange {
 
 export function getMinItem(array: number[]): number {
   let minElement = +Infinity
-  // eslint-disable-next-line
+
   for (let i = 0; i < array.length; ++i) {
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     if (array[i]! < minElement) {
@@ -153,7 +153,7 @@ export function getMinItem(array: number[]): number {
 
 export function getMaxItem(array: number[]): number {
   let maxElement = -Infinity
-  // eslint-disable-next-line
+
   for (let i = 0; i < array.length; ++i) {
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     if (array[i]! > maxElement) {

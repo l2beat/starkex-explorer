@@ -1,4 +1,4 @@
 const workerpool = require('workerpool')
-const { pedersenSync } = require('@explorer/crypto')
+const { pedersenSync } = require('..')
 
 workerpool.worker({ pedersenSync })

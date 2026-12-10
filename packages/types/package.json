@@ -6,23 +6,25 @@
   "types": "build/index.d.ts",
   "sideEffects": false,
   "engines": {
-    "node": "^16.0.0",
-    "yarn": ">=1.22.0"
+    "node": "24.x"
   },
   "scripts": {
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
-    "lint": "eslint --ext .ts --max-warnings 0 src",
-    "lint:fix": "yarn lint --fix",
+    "lint": "eslint --max-warnings 0 src",
+    "lint:fix": "pnpm lint --fix",
     "typecheck": "tsc --noEmit",
     "build": "tsc",
     "clean": "rm -rf build",
     "test": "mocha"
   },
   "dependencies": {
-    "@ethersproject/address": "^5.6.1",
-    "@ethersproject/bignumber": "^5.6.2",
-    "lodash": "^4.17.21"
+    "@ethersproject/address": "^5.8.0",
+    "@ethersproject/bignumber": "^5.8.0",
+    "lodash": "^4.18.1"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@types/lodash": "^4.17.28",
+    "ethers": "^5.8.0"
+  }
 }

@@ -11,7 +11,7 @@ import {
 } from './SentTransaction'
 
 export interface SentTransactionRecord<
-  T extends SentTransactionData['type'] = SentTransactionData['type']
+  T extends SentTransactionData['type'] = SentTransactionData['type'],
 > {
   transactionHash: Hash256
   starkKey: StarkKey

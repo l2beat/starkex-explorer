@@ -3,9 +3,9 @@ import { PedersenHash } from '@explorer/types'
 import { IMerkleStorage } from './MerkleNode'
 import { MerkleValue } from './MerkleValue'
 
-export class InMemoryMerkleStorage<T extends MerkleValue = MerkleValue>
-  implements IMerkleStorage<T>
-{
+export class InMemoryMerkleStorage<
+  T extends MerkleValue = MerkleValue,
+> implements IMerkleStorage<T> {
   private store = new Map<PedersenHash, T>()
 
   // eslint-disable-next-line @typescript-eslint/require-await

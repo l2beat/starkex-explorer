@@ -1,0 +1,30 @@
+packages:
+  - packages/backend
+  - packages/crypto
+  - packages/encoding
+  - packages/escape-hatch-test
+  - packages/frontend
+  - packages/shared
+  - packages/state
+  - packages/testnet
+  - packages/types
+
+# Supply-chain hardening: refuse to install anything published less than
+# 7 days ago, so a compromised release has time to be caught and pulled.
+minimumReleaseAge: 10080
+
+# Dependency install scripts are denied unless explicitly allowed here.
+allowBuilds:
+  # Only verifies its binary; the platform binary comes from optionalDependencies.
+  esbuild: false
+  # Postinstall only prints a message.
+  es5-ext: false
+
+# Security fixes in transitive dependencies that the parents pin to old
+# versions. Each stays within the major the parent asked for, except tmp
+# (solc 0.6.12 asks for 0.0.x; only its unused SMT solver helper loads it).
+overrides:
+  # ethers 5 pins ws 8.18.0 (DoS and memory disclosure advisories)
+  ws@>=8.0.0 <8.23.0: ^8.23.1
+  tmp@<0.2.6: ^0.2.6
+  postcss-selector-parser@>=6.0.0 <6.1.6: ^6.1.6

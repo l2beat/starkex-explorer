@@ -1,7 +1,4 @@
-export function toJsonWithoutBigInts(
-  value: unknown,
-  space?: string | number | undefined
-) {
+export function toJsonWithoutBigInts(value: unknown, space?: string | number) {
   return JSON.stringify(
     value,
     (k, v) =>

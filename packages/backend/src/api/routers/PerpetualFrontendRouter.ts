@@ -5,7 +5,7 @@ import {
   stringAsPositiveInt,
 } from '@explorer/shared'
 import { AssetId } from '@explorer/types'
-import Router from '@koa/router'
+import { Router } from '@koa/router'
 import { z } from 'zod'
 
 import { Config } from '../../config'
@@ -97,7 +97,7 @@ export function addPerpetualTradingRoutes(
 
   if (config.starkex.l2Transactions.enabled) {
     router.get(
-      '/l2-transactions/:transactionId{/:multiIndex}?',
+      '/l2-transactions/:transactionId{/:multiIndex}',
       withTypedContext(
         z.object({
           params: z.object({
@@ -119,7 +119,7 @@ export function addPerpetualTradingRoutes(
     )
 
     router.get(
-      '/raw-l2-transactions/:transactionId{/:multiIndex}?',
+      '/raw-l2-transactions/:transactionId{/:multiIndex}',
       withTypedContext(
         z.object({
           params: z.object({
@@ -140,7 +140,7 @@ export function addPerpetualTradingRoutes(
     )
 
     router.get(
-      '/l2-transactions/:transactionId/alternatives/:altIndex{/:multiIndex}?',
+      '/l2-transactions/:transactionId/alternatives/:altIndex{/:multiIndex}',
       withTypedContext(
         z.object({
           params: z.object({
@@ -164,7 +164,7 @@ export function addPerpetualTradingRoutes(
     )
 
     router.get(
-      '/raw-l2-transactions/:transactionId/alternatives/:altIndex{/:multiIndex}?',
+      '/raw-l2-transactions/:transactionId/alternatives/:altIndex{/:multiIndex}',
       withTypedContext(
         z.object({
           params: z.object({

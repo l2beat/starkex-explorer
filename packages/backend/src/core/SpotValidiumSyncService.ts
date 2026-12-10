@@ -33,19 +33,16 @@ export class SpotValidiumSyncService implements IDataSyncService {
   }
 
   async sync(blockRange: BlockRange) {
-    const userRegistrations = await this.userRegistrationCollector.collect(
-      blockRange
-    )
+    const userRegistrations =
+      await this.userRegistrationCollector.collect(blockRange)
     await this.userTransactionCollector.collect(blockRange)
 
     await this.withdrawalAllowedCollector.collect(blockRange)
 
-    const assetRegistrations = await this.assetRegistrationCollector.collect(
-      blockRange
-    )
-    const depositsWithTokenId = await this.depositWithTokenIdCollector.collect(
-      blockRange
-    )
+    const assetRegistrations =
+      await this.assetRegistrationCollector.collect(blockRange)
+    const depositsWithTokenId =
+      await this.depositWithTokenIdCollector.collect(blockRange)
 
     const stateTransitions =
       await this.spotValidiumStateTransitionCollector.collect(blockRange)

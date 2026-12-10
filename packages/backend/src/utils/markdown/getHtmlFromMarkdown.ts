@@ -1,12 +1,13 @@
-import { Cheerio, Element, load } from 'cheerio'
-import fsx from 'fs-extra'
+import { Cheerio, load } from 'cheerio'
+import type { Element } from 'domhandler'
+import { readFileSync } from 'fs'
 import MarkdownIt from 'markdown-it'
 
 import { renderHeading } from './renderHeading'
 
 export function getHtmlFromMarkdown(filePath: string) {
   const markdown = MarkdownIt({ html: true })
-  const file = fsx.readFileSync(filePath, 'utf-8')
+  const file = readFileSync(filePath, 'utf-8')
   const rendered = markdown.render(file)
   const $ = load(rendered)
   $('a').each(function () {

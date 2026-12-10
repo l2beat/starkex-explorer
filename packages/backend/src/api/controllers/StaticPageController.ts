@@ -26,9 +26,8 @@ export class StaticPageController {
   async getUserNotAssociatedPage(
     givenUser: Partial<UserDetails>
   ): Promise<ControllerResult> {
-    const context = await this.pageContextService.getPageContextWithUser(
-      givenUser
-    )
+    const context =
+      await this.pageContextService.getPageContextWithUser(givenUser)
 
     if (!context) {
       return {

@@ -36,9 +36,8 @@ describe(AvailabilityGatewayClient.name, () => {
           fetchClient
         )
 
-        const response = await availabilityGatewayClient.getPerpetualBatchData(
-          0
-        )
+        const response =
+          await availabilityGatewayClient.getPerpetualBatchData(0)
         expect(getUrl).toHaveBeenCalledWith(0)
         expect(fetchClient.fetchRetry).toHaveBeenCalledWith(
           'gateway-url',

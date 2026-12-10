@@ -70,7 +70,7 @@ export class WithdrawableAssetMigrator {
   private async collectInRange(firstBlock: number, lastBlock: number) {
     this.logger.info(`Collecting in range ${firstBlock} - ${lastBlock}`)
     const blockRange = new BlockRange([], firstBlock, lastBlock)
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const timestamps = require('./blockTimestamps.json') as Record<
       number,
       number

@@ -378,12 +378,10 @@ describe(ForcedTransactionRepository.name, () => {
     }
 
     const sentAtFinalize1 = fakeTimestamp()
-    const sentAt1 = fakeTimestamp(Number(sentAtFinalize1 as unknown as string))
+    const sentAt1 = fakeTimestamp(Number(sentAtFinalize1))
     const sentAt2 = null
     const minedAtFinalize2 = fakeTimestamp()
-    const minedAt2 = fakeTimestamp(
-      Number(minedAtFinalize2 as unknown as string)
-    )
+    const minedAt2 = fakeTimestamp(Number(minedAtFinalize2))
     const blockNumber2 = fakeInt()
 
     await repository.add(tx1, sentAt1)

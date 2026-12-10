@@ -1,5 +1,5 @@
 import { stringAsBigInt } from '@explorer/shared'
-import Router from '@koa/router'
+import { Router } from '@koa/router'
 import { z } from 'zod'
 
 import { ForcedActionController } from '../controllers/ForcedActionController'
