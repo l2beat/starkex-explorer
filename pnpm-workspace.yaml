@@ -1,6 +1,7 @@
 packages:
   - packages/backend
   - packages/crypto
+  - packages/e2e
   - packages/encoding
   - packages/escape-hatch-test
   - packages/frontend

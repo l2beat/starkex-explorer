@@ -24,6 +24,10 @@ type EtherscanLinkProps = {
 
 export function EtherscanLink(props: EtherscanLinkProps) {
   const link = getLink(props.chainId)
+  // The local testnet (dydx-local, chain 1337) has no block explorer.
+  if (!link) {
+    return <span className={props.className}>{props.children}</span>
+  }
   const value = getValue(props)
   return (
     <Link href={`${link}/${props.type}/${value}`} className={props.className}>
@@ -32,7 +36,7 @@ export function EtherscanLink(props: EtherscanLinkProps) {
   )
 }
 
-function getLink(chainId: number): `https://${string}` {
+function getLink(chainId: number): `https://${string}` | undefined {
   switch (chainId) {
     case 1:
     case 31337:
@@ -41,7 +45,7 @@ function getLink(chainId: number): `https://${string}` {
     case 5:
       return 'https://goerli.etherscan.io'
     default:
-      throw new Error(`Unsupported chain id: ${chainId}`)
+      return undefined
   }
 }
 

@@ -13,6 +13,7 @@
     "lint:fix": "pnpm -r lint:fix",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r --workspace-concurrency=1 test",
+    "test:e2e": "pnpm --filter @explorer/e2e e2e",
     "build": "pnpm -r build",
     "build:dependencies": "pnpm -r --filter=!@explorer/backend build",
     "clean": "pnpm -r clean",

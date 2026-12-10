@@ -14,7 +14,7 @@ Make sure that you have the required dependencies installed:
 
 - [node.js](https://nodejs.org/en/) - version 24 (see `.nvmrc`)
 - [pnpm](https://pnpm.io/installation) - the version pinned in `package.json` (`packageManager`). Running `corepack enable` once picks it up automatically.
-- [Foundry](https://getfoundry.sh) - only for `packages/testnet` and `packages/escape-hatch-test`, which run a local chain with `anvil`
+- [Foundry](https://getfoundry.sh) - only for `packages/testnet`, `packages/e2e` and `packages/escape-hatch-test`, which run a local chain with `anvil`
 
 This repository is a pnpm workspace consisting of these projects:
 
@@ -27,6 +27,7 @@ This repository is a pnpm workspace consisting of these projects:
 - `packages/types`
 - `packages/testnet` - [README.md](./packages/testnet/README.md)
 - `packages/escape-hatch-test` - [README.md](./packages/escape-hatch-test/README.md)
+- `packages/e2e` - [README.md](./packages/e2e/README.md)
 
 ## Setup
 

@@ -1,0 +1,22 @@
+{
+  "name": "@explorer/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "lint": "eslint --max-warnings 0 src",
+    "lint:fix": "pnpm lint --fix",
+    "e2e": "node src/run.mjs",
+    "install-browser": "playwright install chromium --only-shell"
+  },
+  "dependencies": {
+    "ethers": "^5.8.0",
+    "pg": "^8.23.1",
+    "playwright": "^1.65.2"
+  }
+}

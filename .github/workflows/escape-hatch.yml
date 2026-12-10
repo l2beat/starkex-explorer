@@ -1,0 +1,53 @@
+# Escapes funds from a mainnet fork of dYdX (packages/escape-hatch-test).
+# Never blocks PRs: it needs an archive node, which public RPCs serve
+# unreliably, so it runs weekly and on demand.
+name: Escape hatch
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * 1' # Mondays 04:23 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  check-secret:
+    runs-on: ubuntu-latest
+    outputs:
+      has-rpc: ${{ steps.check.outputs.has-rpc }}
+    steps:
+      - id: check
+        env:
+          ARCHIVE_RPC_URL: ${{ secrets.ARCHIVE_RPC_URL }}
+        run: |
+          if [ -n "$ARCHIVE_RPC_URL" ]; then
+            echo "has-rpc=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Escape hatch test skipped::Set the ARCHIVE_RPC_URL repository secret to an archive Ethereum mainnet RPC URL to run it."
+            echo "has-rpc=false" >> "$GITHUB_OUTPUT"
+          fi
+  escape-hatch:
+    needs: check-secret
+    if: needs.check-secret.outputs.has-rpc == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.10.1
+          # Each run forks the same block; the fresh cache would save little.
+          cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @explorer/escape-hatch-test test-escape
+        env:
+          JSON_RPC_URL: ${{ secrets.ARCHIVE_RPC_URL }}
+          # dYdX mainnet, as in packages/escape-hatch-test/.env.example.
+          PERPETUAL_ADDRESS: '0xD54f502e184B6B739d7D27a6410a67dc462D69c8'
+          ESCAPE_VERIFIER_ADDRESS: '0x626211C1e9BC633f4D342Af99f4E8bc93f11F3DD'

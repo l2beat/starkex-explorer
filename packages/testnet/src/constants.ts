@@ -1,4 +1,9 @@
-import { StarkKey } from '@explorer/types'
+import { AssetHash, StarkKey } from '@explorer/types'
+
+// USDC, the collateral asset of config/starkex/dydx-local.ts in the backend.
+export const COLLATERAL_ASSET_TYPE = AssetHash(
+  '0x02893294412a4c8f915f75892b395ebbf6859ec246ec365c3b1f56f47c3a0a5d'
+)
 
 export const DEPLOYER_PK =
   '0x6a322c72ee727fc52a670cf870a66464fea9c2608377ec8e4eff63f845614046'

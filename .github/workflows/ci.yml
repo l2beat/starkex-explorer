@@ -75,3 +75,52 @@ jobs:
       # Tests run through esbuild-register, which resolves modules differently
       # from plain Node. Load the build the way production does.
       - run: node -e "require('./packages/backend/build/Application')"
+  # Browser end-to-end test against the local anvil testnet (packages/e2e).
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.10.1
+          # Caches fork RPC responses; the local testnet makes none.
+          cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - id: playwright
+        run: echo "version=$(pnpm --filter @explorer/e2e exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      # Skips the download on a cache hit; the system libraries are not cached.
+      - run: pnpm --filter @explorer/e2e exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test:e2e
+        env:
+          E2E_PG: postgresql://postgres:postgres@localhost:5432
+          E2E_OUT: ${{ runner.temp }}/e2e
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-report
+          path: ${{ runner.temp }}/e2e
+          retention-days: 14
+          if-no-files-found: ignore
