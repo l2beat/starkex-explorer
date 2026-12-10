@@ -1,8 +1,7 @@
 {
-  "spec": "{src,test}/**/*.test.ts",
-  "require": ["esbuild-register"],
+  "spec": "test/**/*.test.ts",
+  "require": "esbuild-register",
   "watchExtensions": "ts",
   "extension": "ts",
-  "file": "src/test/setup.ts",
-  "reporterOption": "maxDiffSize=0"
+  "timeout": 300000
 }

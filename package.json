@@ -2,50 +2,41 @@
   "name": "dydx-state-explorer",
   "private": true,
   "license": "MIT",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
-    "node": "^16.0.0",
-    "yarn": ">=1.22.0 <2"
-  },
-  "workspaces": {
-    "packages": [
-      "packages/backend",
-      "packages/crypto",
-      "packages/encoding",
-      "packages/frontend",
-      "packages/shared",
-      "packages/state",
-      "packages/testnet",
-      "packages/types"
-    ]
+    "node": "24.x"
   },
   "scripts": {
-    "format": "wsrun -em format",
-    "format:fix": "wsrun -em format:fix",
-    "lint": "wsrun -em lint",
-    "lint:fix": "wsrun -em lint:fix",
-    "typecheck": "wsrun -em typecheck",
-    "test": "wsrun -ecsm test",
-    "build": "wsrun -etm build",
-    "build:dependencies": "wsrun -p @explorer/{crypto,encoding,shared,state,types,testnet,frontend} -etm build",
-    "clean": "wsrun -ecsm clean",
-    "start": "cd packages/backend && yarn start"
+    "format": "pnpm -r format",
+    "format:fix": "pnpm -r format:fix",
+    "lint": "pnpm -r lint",
+    "lint:fix": "pnpm -r lint:fix",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "build": "pnpm -r build",
+    "build:dependencies": "pnpm -r --filter=!@explorer/backend build",
+    "clean": "pnpm -r clean",
+    "start": "cd packages/backend && node --enable-source-maps build"
   },
   "devDependencies": {
-    "@types/mocha": "^9.1.1",
-    "@types/node": "^17.0.38",
-    "@typescript-eslint/eslint-plugin": "^5.27.0",
-    "@typescript-eslint/parser": "^5.27.0",
-    "earl": "^1.0.0-canary.20230331T135758",
-    "esbuild": "^0.14.42",
-    "esbuild-register": "^3.3.2",
-    "eslint": "^8.16.0",
-    "eslint-plugin-import": "^2.26.0",
-    "eslint-plugin-no-only-tests": "^2.6.0",
-    "eslint-plugin-simple-import-sort": "^7.0.0",
-    "eslint-plugin-unused-imports": "^2.0.0",
-    "mocha": "^10.0.0",
-    "prettier": "^2.6.2",
-    "typescript": "^4.7.2",
-    "wsrun": "^5.2.4"
+    "@eslint/js": "^10.0.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.12.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@typescript-eslint/utils": "^8.74.0",
+    "earl": "^2.0.0",
+    "esbuild": "^0.28.2",
+    "esbuild-register": "^3.6.0",
+    "eslint": "^10.16.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-import-x": "^4.18.1",
+    "eslint-plugin-no-only-tests": "^3.4.0",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "globals": "^17.15.0",
+    "mocha": "^12.0.3",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }

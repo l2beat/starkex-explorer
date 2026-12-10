@@ -22,7 +22,7 @@ export interface ControllerRedirectResult {
 
 export interface ControllerCreatedResult {
   type: 'created'
-  // eslint-disable-next-line @typescript-eslint/ban-types
+  // eslint-disable-next-line @typescript-eslint/no-wrapper-object-types
   content: { id: number | string | String | Number }
 }
 

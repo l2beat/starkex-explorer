@@ -8,7 +8,7 @@ import {
   stringAsInt,
 } from '@explorer/shared'
 import { Hash256, StarkKey } from '@explorer/types'
-import Router from '@koa/router'
+import { Router } from '@koa/router'
 import bodyParser from 'koa-bodyparser'
 import { z } from 'zod'
 

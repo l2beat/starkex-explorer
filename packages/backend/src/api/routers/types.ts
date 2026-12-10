@@ -9,7 +9,13 @@ interface ParsedContext extends Context {
   request: ParsedRequest
 }
 
-export function withTypedContext<T extends z.AnyZodObject>(
+interface ParsedParts {
+  params?: Context['params']
+  query?: unknown
+  request?: { body?: unknown }
+}
+
+export function withTypedContext<T extends z.ZodObject>(
   parser: T,
   handler: (ctx: ParsedContext & z.infer<T>) => Promise<void>
 ) {
@@ -17,9 +23,9 @@ export function withTypedContext<T extends z.AnyZodObject>(
     const parseResult = parser.safeParse({
       // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
       params: ctx.params,
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+
       query: ctx.query,
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+
       request: ctx.request,
     })
     if (!parseResult.success) {
@@ -27,12 +33,11 @@ export function withTypedContext<T extends z.AnyZodObject>(
       ctx.body = { issues: parseResult.error.issues }
       return
     }
+    const parsed = parseResult.data as ParsedParts
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    ctx.params = parseResult.data.params
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
-    ctx.request.body = parseResult.data.request?.body
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    Object.defineProperty(ctx, 'query', { value: parseResult.data.query })
-    await handler(ctx)
+    ctx.params = parsed.params
+    ctx.request.body = parsed.request?.body
+    Object.defineProperty(ctx, 'query', { value: parsed.query })
+    await handler(ctx as ParsedContext & z.infer<T>)
   }
 }

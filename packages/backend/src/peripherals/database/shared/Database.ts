@@ -14,7 +14,10 @@ export class Database {
     this.onMigrationsComplete = resolve
   })
 
-  constructor(connection: Knex.Config['connection'], private logger: Logger) {
+  constructor(
+    connection: Knex.Config['connection'],
+    private logger: Logger
+  ) {
     this.logger = this.logger.for(this)
     /**
      * node-postgres returns bigints as strings since 2013.

@@ -69,8 +69,8 @@ export class ForcedTradeOfferViewService {
       forcedTradeOffer.starkKeyA === userStarkKey
         ? 'MAKER'
         : forcedTradeOffer.accepted?.starkKeyB === userStarkKey
-        ? 'TAKER'
-        : undefined
+          ? 'TAKER'
+          : undefined
 
     return {
       id: forcedTradeOffer.id.toString(),

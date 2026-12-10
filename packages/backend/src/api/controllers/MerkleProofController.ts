@@ -16,9 +16,8 @@ export class MerkleProofController {
     positionOrVaultId: bigint
   ): Promise<ControllerResult> {
     const context = await this.pageContextService.getPageContext(givenUser)
-    const merkleProof = await this.stateUpdater.generateMerkleProof(
-      positionOrVaultId
-    )
+    const merkleProof =
+      await this.stateUpdater.generateMerkleProof(positionOrVaultId)
 
     const content = renderMerkleProofPage({
       context,

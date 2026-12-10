@@ -9,7 +9,7 @@ type ButtonProps<T extends ElementType> = {
   className?: string
   as?: T
 } & ComponentPropsWithoutRef<T> &
-  // eslint-disable-next-line @typescript-eslint/ban-types
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   (T extends 'a' ? { disabled?: boolean } : {})
 
 type ButtonVariant = 'contained' | 'outlined'

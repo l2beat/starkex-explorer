@@ -39,9 +39,8 @@ export class EscapeHatchController {
   async getFreezeRequestActionPage(
     givenUser: Partial<UserDetails>
   ): Promise<ControllerResult> {
-    const context = await this.pageContextService.getPageContextWithUser(
-      givenUser
-    )
+    const context =
+      await this.pageContextService.getPageContextWithUser(givenUser)
 
     if (!context) {
       return {
@@ -132,9 +131,8 @@ export class EscapeHatchController {
     givenUser: Partial<UserDetails>,
     positionOrVaultId: bigint
   ): Promise<ControllerResult> {
-    const context = await this.pageContextService.getPageContextWithUser(
-      givenUser
-    )
+    const context =
+      await this.pageContextService.getPageContextWithUser(givenUser)
 
     if (!context) {
       return {
@@ -150,9 +148,8 @@ export class EscapeHatchController {
       }
     }
 
-    const merkleProof = await this.stateUpdater.generateMerkleProof(
-      positionOrVaultId
-    )
+    const merkleProof =
+      await this.stateUpdater.generateMerkleProof(positionOrVaultId)
     const serializedMerkleProof = serializeMerkleProofForEscape(merkleProof)
 
     const latestStateUpdate = await this.stateUpdateRepository.findLast()

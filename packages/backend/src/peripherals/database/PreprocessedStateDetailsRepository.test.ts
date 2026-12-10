@@ -45,7 +45,7 @@ describe(PreprocessedStateDetailsRepository.name, () => {
       },
       trx
     )
-    await preprocessedStateUpdateRepository.add(
+    ;(await preprocessedStateUpdateRepository.add(
       {
         stateUpdateId: 200,
         stateTransitionHash: Hash256.fake('13000'),
@@ -58,7 +58,7 @@ describe(PreprocessedStateDetailsRepository.name, () => {
           stateTransitionHash: Hash256.fake('19000'),
         },
         trx
-      )
+      ))
     await repository.deleteAll(trx)
   })
 
@@ -114,9 +114,8 @@ describe(PreprocessedStateDetailsRepository.name, () => {
       it('returns undefined when no records', async () => {
         await repository.add(genericRecord, trx)
 
-        const result = await repository.findLastWithL2TransactionsStatistics(
-          trx
-        )
+        const result =
+          await repository.findLastWithL2TransactionsStatistics(trx)
 
         expect(result).toEqual(undefined)
       })
@@ -150,9 +149,8 @@ describe(PreprocessedStateDetailsRepository.name, () => {
           trx
         )
 
-        const result = await repository.findLastWithL2TransactionsStatistics(
-          trx
-        )
+        const result =
+          await repository.findLastWithL2TransactionsStatistics(trx)
 
         expect(result).toEqual({
           ...genericRecord,

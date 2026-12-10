@@ -20,7 +20,7 @@ import { EthereumClient } from '../peripherals/ethereum/EthereumClient'
 import { BlockNumber } from '../peripherals/ethereum/types'
 
 export class StateUpdater<
-  T extends PositionLeaf | VaultLeaf = PositionLeaf | VaultLeaf
+  T extends PositionLeaf | VaultLeaf = PositionLeaf | VaultLeaf,
 > {
   constructor(
     protected readonly stateUpdateRepository: StateUpdateRepository,
@@ -96,14 +96,12 @@ export class StateUpdater<
       index: bigint
       value: PositionLeaf
     }[]
-    return newPositionLeaves.map(
-      ({ value, index }): PositionRecord => ({
-        positionId: index,
-        starkKey: value.starkKey,
-        balances: value.assets,
-        collateralBalance: value.collateralBalance,
-      })
-    )
+    return newPositionLeaves.map(({ value, index }): PositionRecord => ({
+      positionId: index,
+      starkKey: value.starkKey,
+      balances: value.assets,
+      collateralBalance: value.collateralBalance,
+    }))
   }
 
   getVaultUpdates(newLeaves: { index: bigint; value: T }[]) {

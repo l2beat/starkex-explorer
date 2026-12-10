@@ -252,9 +252,7 @@ export class Application {
 
     let syncService: IDataSyncService
     let stateUpdater:
-      | SpotValidiumUpdater
-      | PerpetualValidiumUpdater
-      | PerpetualRollupUpdater
+      SpotValidiumUpdater | PerpetualValidiumUpdater | PerpetualRollupUpdater
     let stateTransitionCollector: IStateTransitionCollector
 
     const feederGatewayClient = config.starkex.l2Transactions.enabled

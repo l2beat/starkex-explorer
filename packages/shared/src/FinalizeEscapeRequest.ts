@@ -32,13 +32,13 @@ export function decodeFinalizePerpetualEscapeRequest(
       'escape',
       data
     )
-    /* eslint-disable @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access,@typescript-eslint/no-unsafe-call  */
+    /* eslint-disable @typescript-eslint/no-unsafe-argument  */
     return {
       starkKey: StarkKey.from(decoded.starkKey),
       positionId: BigInt(decoded.vaultId),
       quantizedAmount: BigInt(decoded.quantizedAmount),
     }
-    /* eslint-enable @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access,@typescript-eslint/no-unsafe-call  */
+    /* eslint-enable @typescript-eslint/no-unsafe-argument  */
   } catch {
     return
   }
@@ -71,7 +71,7 @@ export function decodeFinalizeSpotEscapeRequest(
       data
     )
 
-    /* eslint-disable @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access,@typescript-eslint/no-unsafe-call  */
+    /* eslint-disable @typescript-eslint/no-unsafe-argument  */
     return {
       starkKey: StarkKey.from(decoded.starkKey),
       vaultId: BigInt(decoded.vaultId),

@@ -1,6 +1,6 @@
 import { stringAs, stringAsBigInt, stringAsPositiveInt } from '@explorer/shared'
 import { Hash256, StarkKey } from '@explorer/types'
-import Router from '@koa/router'
+import { Router } from '@koa/router'
 import * as z from 'zod'
 
 import { Config } from '../../config'
@@ -215,9 +215,8 @@ export function createFrontendRouter(
 
   router.get('/users/not-associated', async (ctx) => {
     const givenUser = getGivenUser(ctx)
-    const result = await staticPageController.getUserNotAssociatedPage(
-      givenUser
-    )
+    const result =
+      await staticPageController.getUserNotAssociatedPage(givenUser)
 
     applyControllerResult(ctx, result)
   })
@@ -390,9 +389,8 @@ export function createFrontendRouter(
 
   router.get('/freeze', async (ctx) => {
     const givenUser = getGivenUser(ctx)
-    const result = await escapeHatchController.getFreezeRequestActionPage(
-      givenUser
-    )
+    const result =
+      await escapeHatchController.getFreezeRequestActionPage(givenUser)
     applyControllerResult(ctx, result)
   })
 
@@ -418,9 +416,8 @@ export function createFrontendRouter(
 
   router.get('/freeze', async (ctx) => {
     const givenUser = getGivenUser(ctx)
-    const result = await escapeHatchController.getFreezeRequestActionPage(
-      givenUser
-    )
+    const result =
+      await escapeHatchController.getFreezeRequestActionPage(givenUser)
     applyControllerResult(ctx, result)
   })
 

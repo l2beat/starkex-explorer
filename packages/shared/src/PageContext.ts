@@ -4,12 +4,8 @@ import { InstanceName } from './InstanceName'
 import { TradingMode } from './TradingMode'
 import { UserDetails } from './UserDetails'
 
-type CheckTradingMode<T extends { tradingMode: TradingMode }> = Exclude<
-  T['tradingMode'],
-  TradingMode
-> extends never
-  ? T
-  : never
+type CheckTradingMode<T extends { tradingMode: TradingMode }> =
+  Exclude<T['tradingMode'], TradingMode> extends never ? T : never
 
 interface PerpetualPageContext {
   user: UserDetails | undefined
@@ -34,8 +30,8 @@ export type PageContext<T extends TradingMode = TradingMode> = CheckTradingMode<
   T extends 'perpetual'
     ? PerpetualPageContext
     : T extends 'spot'
-    ? SpotPageContext
-    : PerpetualPageContext | SpotPageContext
+      ? SpotPageContext
+      : PerpetualPageContext | SpotPageContext
 >
 
 export type PageContextWithUser<T extends TradingMode = TradingMode> =
@@ -46,7 +42,7 @@ export type PageContextWithUser<T extends TradingMode = TradingMode> =
   >
 
 export type PageContextWithUserAndStarkKey<
-  T extends TradingMode = TradingMode
+  T extends TradingMode = TradingMode,
 > = CheckTradingMode<
   PageContextWithUser<T> & {
     user: Required<UserDetails>

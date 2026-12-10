@@ -12,23 +12,29 @@ dYdX and StarkWare have granted a revocable, non-exclusive, non-transferable, no
 
 Make sure that you have the required dependencies installed:
 
-- [node.js](https://nodejs.org/en/) - version 16
-- [Yarn](https://classic.yarnpkg.com/en/docs/install) - version 1.22.0 or later
+- [node.js](https://nodejs.org/en/) - version 24 (see `.nvmrc`)
+- [pnpm](https://pnpm.io/installation) - the version pinned in `package.json` (`packageManager`). Running `corepack enable` once picks it up automatically.
+- [Foundry](https://getfoundry.sh) - only for `packages/testnet` and `packages/escape-hatch-test`, which run a local chain with `anvil`
 
-This repository is a monorepo consisting of five projects:
+This repository is a pnpm workspace consisting of these projects:
 
 - `packages/backend` - [README.md](./packages/backend/README.md)
 - `packages/frontend`
 - `packages/crypto`
 - `packages/encoding`
+- `packages/shared`
+- `packages/state`
+- `packages/types`
 - `packages/testnet` - [README.md](./packages/testnet/README.md)
-- `packages/escape-hatch-test` - [README.md](./packages/test-hatch-testnet/README.md)
+- `packages/escape-hatch-test` - [README.md](./packages/escape-hatch-test/README.md)
 
 ## Setup
 
 To run or develop, you need to install and build the dependencies. You can do it by running the following commands in the repository root:
 
 ```
-yarn
-yarn build
+pnpm install
+pnpm build
 ```
+
+pnpm refuses dependency versions published less than 7 days ago and only runs install scripts of packages allowed in `pnpm-workspace.yaml`. Both are deliberate supply-chain safeguards.

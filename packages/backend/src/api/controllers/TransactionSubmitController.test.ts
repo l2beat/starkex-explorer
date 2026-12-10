@@ -477,9 +477,8 @@ describe(TransactionSubmitController.name, () => {
           fakeCollateralAsset
         )
 
-        const result = await controller.submitForcedWithdrawalFreezeRequest(
-          hash
-        )
+        const result =
+          await controller.submitForcedWithdrawalFreezeRequest(hash)
 
         expect(result).toEqual({
           type: 'created',

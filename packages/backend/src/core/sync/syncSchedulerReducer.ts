@@ -63,8 +63,8 @@ export function syncSchedulerReducer(
           state.discardAfter !== undefined
             ? Math.min(reorgStart - 1, state.discardAfter)
             : reorgStart < state.remaining.start
-            ? reorgStart - 1
-            : undefined,
+              ? reorgStart - 1
+              : undefined,
       })
     }
     case 'syncSucceeded': {

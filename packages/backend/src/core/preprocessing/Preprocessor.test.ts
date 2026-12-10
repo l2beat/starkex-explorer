@@ -407,7 +407,7 @@ describe(Preprocessor.name, () => {
     it('returns not-needed when last state update ids and transition hashes match', async () => {
       const fakeStateUpdate = generateFakeStateUpdate(10)
       const stateUpdateRepo = mockObject<StateUpdateRepository>({
-        findById: async (id: number) => ({ [10]: fakeStateUpdate }[id]),
+        findById: async (id: number) => ({ [10]: fakeStateUpdate })[id],
         findLastUntilBlockNumber: async () => fakeStateUpdate,
       })
       const preprocessedRepo = mockObject<PreprocessedStateUpdateRepository>({
@@ -442,7 +442,7 @@ describe(Preprocessor.name, () => {
     it('returns backward when last state update ids match but transition hash is mismatched', async () => {
       const fakeStateUpdate = generateFakeStateUpdate(10)
       const stateUpdateRepo = mockObject<StateUpdateRepository>({
-        findById: async (id: number) => ({ [10]: fakeStateUpdate }[id]),
+        findById: async (id: number) => ({ [10]: fakeStateUpdate })[id],
         findLastUntilBlockNumber: async () => fakeStateUpdate,
       })
       const preprocessedRepo = mockObject<PreprocessedStateUpdateRepository>({
@@ -478,7 +478,7 @@ describe(Preprocessor.name, () => {
       const fakeStateUpdate5 = generateFakeStateUpdate(5)
       const fakeStateUpdate10 = generateFakeStateUpdate(10)
       const stateUpdateRepo = mockObject<StateUpdateRepository>({
-        findById: async (id: number) => ({ [5]: fakeStateUpdate5 }[id]),
+        findById: async (id: number) => ({ [5]: fakeStateUpdate5 })[id],
         findLastUntilBlockNumber: async () => fakeStateUpdate10,
       })
       const preprocessedRepo = mockObject<PreprocessedStateUpdateRepository>({
@@ -515,7 +515,7 @@ describe(Preprocessor.name, () => {
       const fakeStateUpdate10 = generateFakeStateUpdate(10)
 
       const stateUpdateRepo = mockObject<StateUpdateRepository>({
-        findById: async (id: number) => ({ [5]: fakeStateUpdate5 }[id]),
+        findById: async (id: number) => ({ [5]: fakeStateUpdate5 })[id],
         findLastUntilBlockNumber: async () => fakeStateUpdate10,
       })
       const preprocessedRepo = mockObject<PreprocessedStateUpdateRepository>({
@@ -574,7 +574,7 @@ describe(Preprocessor.name, () => {
             catchUp: mockFn(async () => {}),
           })
         const stateUpdateRepo = mockObject<StateUpdateRepository>({
-          findById: async (id: number) => ({ [2]: fakeStateUpdate2 }[id]),
+          findById: async (id: number) => ({ [2]: fakeStateUpdate2 })[id],
         })
         const preprocessedRepo = mockObject<PreprocessedStateUpdateRepository>({
           findLast: async () => ({
@@ -645,7 +645,7 @@ describe(Preprocessor.name, () => {
       const fakeStateUpdate2 = generateFakeStateUpdate(2)
       const mockKnexTransaction = mockObject<Knex.Transaction>()
       const stateUpdateRepo = mockObject<StateUpdateRepository>({
-        findById: async (id: number) => ({ [2]: fakeStateUpdate2 }[id]),
+        findById: async (id: number) => ({ [2]: fakeStateUpdate2 })[id],
       })
       const preprocessedRepo = mockObject<PreprocessedStateUpdateRepository>({
         findLast: async () => ({

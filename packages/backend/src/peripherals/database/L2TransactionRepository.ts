@@ -22,7 +22,8 @@ import { BaseRepository } from './shared/BaseRepository'
 import { Database } from './shared/Database'
 
 export interface L2TransactionRecord<
-  T extends PerpetualL2TransactionData['type'] = PerpetualL2TransactionData['type']
+  T extends PerpetualL2TransactionData['type'] =
+    PerpetualL2TransactionData['type'],
 > {
   id: number
   transactionId: number
@@ -320,14 +321,14 @@ export class L2TransactionRepository extends BaseRepository {
   async getLiveStatistics(): Promise<PreprocessedL2TransactionsStatistics> {
     const knex = await this.knex()
 
-    const countGroupedByType = (await knex('l2_transactions')
+    const countGroupedByType: {
+      type: PerpetualL2TransactionData['type']
+      count: number
+    }[] = await knex('l2_transactions')
       .select('type')
       .whereNull('state_update_id')
       .count()
-      .groupBy('type')) as {
-      type: PerpetualL2TransactionData['type']
-      count: number
-    }[]
+      .groupBy('type')
 
     const [replaced] = await knex('l2_transactions')
       .whereNull('state_update_id')
@@ -345,7 +346,10 @@ export class L2TransactionRepository extends BaseRepository {
   ): Promise<PreprocessedUserL2TransactionsStatistics> {
     const knex = await this.knex()
 
-    const countGroupedByType = (await knex('l2_transactions')
+    const countGroupedByType: {
+      type: Exclude<PerpetualL2TransactionData['type'], 'MultiTransaction'>
+      count: number
+    }[] = await knex('l2_transactions')
       .select('type')
       .whereNull('state_update_id')
       //eslint-disable-next-line @typescript-eslint/no-misused-promises
@@ -355,10 +359,7 @@ export class L2TransactionRepository extends BaseRepository {
           .orWhere({ stark_key_b: starkKey.toString() })
       )
       .count()
-      .groupBy('type')) as {
-      type: Exclude<PerpetualL2TransactionData['type'], 'MultiTransaction'>
-      count: number
-    }[]
+      .groupBy('type')
 
     const [replaced] = await knex('l2_transactions')
       .whereNull('state_update_id')
@@ -383,14 +384,14 @@ export class L2TransactionRepository extends BaseRepository {
   ): Promise<PreprocessedL2TransactionsStatistics> {
     const knex = await this.knex(trx)
 
-    const countGroupedByType = (await knex('l2_transactions')
+    const countGroupedByType: {
+      type: PerpetualL2TransactionData['type']
+      count: number
+    }[] = await knex('l2_transactions')
       .select('type')
       .where({ state_update_id: stateUpdateId })
       .count()
-      .groupBy('type')) as {
-      type: PerpetualL2TransactionData['type']
-      count: number
-    }[]
+      .groupBy('type')
 
     const [replaced] = await knex('l2_transactions')
       .where({ state_update_id: stateUpdateId })
@@ -409,7 +410,10 @@ export class L2TransactionRepository extends BaseRepository {
     trx?: Knex.Transaction
   ): Promise<PreprocessedUserL2TransactionsStatistics> {
     const knex = await this.knex(trx)
-    const countGroupedByType = (await knex('l2_transactions')
+    const countGroupedByType: {
+      type: Exclude<PerpetualL2TransactionData['type'], 'MultiTransaction'>
+      count: number
+    }[] = await knex('l2_transactions')
       .select('type')
       // eslint-disable-next-line @typescript-eslint/no-misused-promises
       .where((qB) =>
@@ -419,10 +423,7 @@ export class L2TransactionRepository extends BaseRepository {
       )
       .andWhere({ state_update_id: stateUpdateId })
       .count()
-      .groupBy('type')) as {
-      type: Exclude<PerpetualL2TransactionData['type'], 'MultiTransaction'>
-      count: number
-    }[]
+      .groupBy('type')
 
     const [replaced] = await knex('l2_transactions')
       .where({ state: 'replaced' })

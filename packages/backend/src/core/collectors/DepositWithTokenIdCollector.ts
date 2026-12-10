@@ -51,6 +51,7 @@ export class DepositWithTokenIdCollector {
 
         switch (type) {
           case 'ERC721':
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- TS infers the mapped union from these assertions
             return {
               assetHash,
               assetTypeHash,
@@ -63,6 +64,7 @@ export class DepositWithTokenIdCollector {
               ...(await this.tokenInspector.getERC721URI(address, tokenId)),
             } as ERC721Details // Is this conversion necessary?
           case 'MINTABLE_ERC721': //Will this type even appear here?
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- TS infers the mapped union from these assertions
             return {
               assetHash,
               assetTypeHash,
@@ -75,6 +77,7 @@ export class DepositWithTokenIdCollector {
               ...(await this.tokenInspector.getERC721URI(address, tokenId)),
             } as MintableERC721Details
           case 'ERC1155':
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- TS infers the mapped union from these assertions
             return {
               assetHash,
               tokenId,

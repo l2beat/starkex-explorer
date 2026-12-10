@@ -8,8 +8,7 @@ export interface IDataSyncService {
   // I made isTip optional but as soon as we will support other types like PerpetualRollup etc. we will need to make it required.
   processStateTransitions(
     stateTransitions:
-      | ValidiumStateTransition[]
-      | PerpetualRollupStateTransition[]
+      ValidiumStateTransition[] | PerpetualRollupStateTransition[]
   ): Promise<void>
   discardAfter(blockNumber: BlockNumber): Promise<void>
 }

@@ -5,30 +5,30 @@
   "main": "build/src/index.js",
   "types": "build/src/index.d.ts",
   "engines": {
-    "node": "^16.0.0",
-    "yarn": ">=1.22.0"
+    "node": "24.x"
   },
   "scripts": {
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
-    "lint": "eslint --ext .ts --max-warnings 0 src",
-    "lint:fix": "yarn lint --fix",
+    "lint": "eslint --max-warnings 0 src",
+    "lint:fix": "pnpm lint --fix",
     "typecheck": "tsc --noEmit",
     "build": "node contracts/compile.js",
     "dev": "node -r esbuild-register src/index.ts"
   },
   "dependencies": {
-    "@explorer/encoding": "*",
-    "@explorer/state": "*",
-    "@explorer/types": "*",
-    "ethers": "^5.6.8",
-    "ganache": "^7.2.0"
+    "@explorer/encoding": "workspace:*",
+    "@explorer/state": "workspace:*",
+    "@explorer/types": "workspace:*",
+    "ethers": "^5.8.0"
   },
   "devDependencies": {
-    "@ethereum-waffle/compiler": "^4.0.0-alpha.21",
-    "@typechain/ethers-v5": "^10.0.0",
-    "prettier-plugin-solidity": "^1.0.0-beta.19",
-    "solc": "^0.8.14-fixed",
-    "typechain": "^8.0.0"
+    "@ethersproject/abi": "^5.8.0",
+    "@ethersproject/bytes": "^5.8.0",
+    "@ethersproject/providers": "^5.8.0",
+    "@typechain/ethers-v5": "^11.1.2",
+    "prettier-plugin-solidity": "^2.5.0",
+    "solc": "0.6.12",
+    "typechain": "^8.3.2"
   }
 }

@@ -60,9 +60,9 @@ export class BaseRepository {
 
   protected wrapAdd<
     T,
-    // eslint-disable-next-line @typescript-eslint/ban-types
+    // eslint-disable-next-line @typescript-eslint/no-wrapper-object-types
     R extends number | string | String | Number,
-    A extends unknown[]
+    A extends unknown[],
   >(method: AddMethod<T, R, A>): AddMethod<T, R, A> {
     return this.wrap(method, (id) =>
       this.logger.debug({ method: method.name, id: id.valueOf() })

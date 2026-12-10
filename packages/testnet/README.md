@@ -2,22 +2,24 @@
 
 ## Scripts
 
-- `yarn build` - build the smart contracts
-- `yarn dev` - start the application using _eslint-register_
-- `yarn format` - check if formatting is correct with prettier
-- `yarn format:fix` - run prettier automatic formatter
-- `yarn lint` - check if the code satisfies the eslint configuration
-- `yarn lint:fix` - run eslint automatic fixer
-- `yarn typecheck` - check if the code satisfies the typescript compiler
+- `pnpm build` - build the smart contracts
+- `pnpm dev` - start the application using _esbuild-register_
+- `pnpm format` - check if formatting is correct with prettier
+- `pnpm format:fix` - run prettier automatic formatter
+- `pnpm lint` - check if the code satisfies the eslint configuration
+- `pnpm lint:fix` - run eslint automatic fixer
+- `pnpm typecheck` - check if the code satisfies the typescript compiler
 
 ## Setup
 
 To run or develop the testnet you need to install and build its dependencies. You can do it by running the following commands in the repository root:
 
 ```
-yarn
-yarn build
+pnpm install
+pnpm build
 ```
+
+`pnpm dev` starts a local chain with [anvil](https://getfoundry.sh), so Foundry needs to be installed.
 
 Assuming that you already have set up backend before, you should create a separate database for using testnet.
 

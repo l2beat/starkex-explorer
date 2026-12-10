@@ -30,7 +30,10 @@ export class Simulation {
   private newPositions: PositionUpdate[] = []
   private newForcedActions: PerpetualForcedAction[] = []
 
-  constructor(private stateUpdater: StateUpdater, assets: AssetDefinition[]) {
+  constructor(
+    private stateUpdater: StateUpdater,
+    assets: AssetDefinition[]
+  ) {
     this.prices = assets.map(({ assetId, priceUSDCents }) => ({
       assetId,
       price: getPrice(assetId, priceUSDCents),

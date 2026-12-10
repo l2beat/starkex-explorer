@@ -1,4 +1,3 @@
-import { TransactionResponse } from '@ethersproject/abstract-provider'
 import { EthereumAddress, Hash256 } from '@explorer/types'
 import { expect, mockObject } from 'earl'
 import { providers } from 'ethers'
@@ -44,7 +43,7 @@ describe(PageCollector.name, () => {
       hash: Hash256.fake('456').toString(),
       data: encodePage([8, 9, 10, 11, 12]),
     },
-  ] as TransactionResponse[]
+  ] as providers.TransactionResponse[]
 
   it('fetches and saves memory pages', async () => {
     const ethereumClient = mockObject<EthereumClient>({

@@ -28,11 +28,7 @@ export interface UserAssetEntry {
   vaultOrPositionId: string
   fundingPayment: bigint | undefined
   action:
-    | 'WITHDRAW'
-    | 'CLOSE'
-    | 'NO_ACTION'
-    | 'ESCAPE'
-    | 'USE_COLLATERAL_ESCAPE'
+    'WITHDRAW' | 'CLOSE' | 'NO_ACTION' | 'ESCAPE' | 'USE_COLLATERAL_ESCAPE'
 }
 
 export function UserAssetsTable(props: UserAssetsTableProps) {

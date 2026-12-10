@@ -14,9 +14,9 @@ import { LogRootUpdate, LogStateTransitionFact, LogUpdateState } from './events'
 
 type StateUpdateEvent = typeof LogRootUpdate | typeof LogUpdateState
 
-export class ValidiumStateTransitionCollector<T extends StateUpdateEvent>
-  implements IStateTransitionCollector
-{
+export class ValidiumStateTransitionCollector<
+  T extends StateUpdateEvent,
+> implements IStateTransitionCollector {
   constructor(
     protected readonly ethereumClient: EthereumClient,
     protected readonly stateTransitionRepository: StateTransitionRepository,
@@ -92,11 +92,13 @@ export class ValidiumStateTransitionCollector<T extends StateUpdateEvent>
   }
 }
 
-type ConstructorArgs = ConstructorParameters<
-  typeof ValidiumStateTransitionCollector
-> extends [...infer T, unknown]
-  ? T
-  : never
+type ConstructorArgs =
+  ConstructorParameters<typeof ValidiumStateTransitionCollector> extends [
+    ...infer T,
+    unknown,
+  ]
+    ? T
+    : never
 
 export class SpotValidiumStateTransitionCollector extends ValidiumStateTransitionCollector<
   typeof LogRootUpdate

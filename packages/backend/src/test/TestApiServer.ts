@@ -1,4 +1,4 @@
-import Router from '@koa/router'
+import { Router } from '@koa/router'
 import { Logger } from '@l2beat/backend-tools'
 import { Middleware } from 'koa'
 import { agent } from 'supertest'

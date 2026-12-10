@@ -23,7 +23,7 @@ export const NewForcedActionFormProps = z.object({
 })
 
 export function serializeForcedActionsFormProps(
-  props: NewForcedActionFormProps | NewForcedActionFormProps
+  props: NewForcedActionFormProps
 ) {
   return toJsonWithoutBigInts(props)
 }

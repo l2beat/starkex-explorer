@@ -1,4 +1,4 @@
-import Router from '@koa/router'
+import { Router } from '@koa/router'
 
 import type { StatusService } from '../../core/StatusService'
 

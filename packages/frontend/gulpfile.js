@@ -1,23 +1,24 @@
 const gulp = require('gulp')
-const del = require('del')
 const child_process = require('child_process')
 const path = require('path')
 const fs = require('fs')
 const { addHashes } = require('./scripts/hashStaticFiles')
+const { bundleScripts } = require('./scripts/bundleScripts')
 
 async function clean() {
-  await del('build')
+  await fs.promises.rm('build', { recursive: true, force: true })
   await fs.promises.mkdir('build')
 }
 
 async function cleanStatic() {
-  await del(path.join('build', 'static'))
+  await fs.promises.rm(path.join('build', 'static'), {
+    recursive: true,
+    force: true,
+  })
 }
 
 function buildScripts() {
-  return exec(
-    'esbuild --bundle src/scripts/index.ts --outfile=build/static/scripts/main.js --minify'
-  )
+  return bundleScripts()
 }
 
 function watchScripts() {
@@ -49,7 +50,10 @@ function watchStyles() {
 }
 
 function copyStatic() {
-  return gulp.src('src/static/**/*').pipe(gulp.dest('build/static'))
+  // gulp 5 decodes files as utf8 by default, which would corrupt images/fonts
+  return gulp
+    .src('src/static/**/*', { encoding: false })
+    .pipe(gulp.dest('build/static'))
 }
 
 function watchStatic() {

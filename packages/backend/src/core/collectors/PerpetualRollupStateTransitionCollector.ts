@@ -12,9 +12,7 @@ import { IStateTransitionCollector } from '../IStateTransitionCollector'
 import { PerpetualRollupStateTransition } from '../PerpetualRollupUpdater'
 import { LogStateTransitionFact, LogUpdateState } from './events'
 
-export class PerpetualRollupStateTransitionCollector
-  implements IStateTransitionCollector
-{
+export class PerpetualRollupStateTransitionCollector implements IStateTransitionCollector {
   constructor(
     private readonly ethereumClient: EthereumClient,
     private readonly stateTransitionRepository: StateTransitionRepository,

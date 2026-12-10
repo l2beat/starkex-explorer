@@ -73,7 +73,7 @@ describe(PerpetualRollupSyncService.name, () => {
     const perpetualRollupUpdater = mockObject<PerpetualRollupUpdater>({
       loadRequiredPages: async () => [stateTransitionRecordWithPages],
       processOnChainStateTransition: mockFn(
-        async () => ({} as StateUpdateRecord)
+        async () => ({}) as StateUpdateRecord
       ),
     })
 

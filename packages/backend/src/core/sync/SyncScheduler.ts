@@ -31,8 +31,7 @@ export class SyncScheduler {
     private readonly blockDownloader: BlockDownloader,
     private readonly dataSyncService: IDataSyncService,
     private readonly preprocessor:
-      | Preprocessor<AssetHash>
-      | Preprocessor<AssetId>,
+      Preprocessor<AssetHash> | Preprocessor<AssetId>,
     private readonly freezeCheckService: FreezeCheckService,
     private readonly logger: Logger,
     opts: SyncSchedulerOptions

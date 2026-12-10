@@ -86,9 +86,8 @@ export class SearchController {
   private async searchForRootHash(
     hash: PedersenHash
   ): Promise<ControllerResult> {
-    const stateUpdateId = await this.stateUpdateRepository.findIdByRootHash(
-      hash
-    )
+    const stateUpdateId =
+      await this.stateUpdateRepository.findIdByRootHash(hash)
     if (stateUpdateId === undefined) {
       return {
         type: 'not found',
@@ -103,9 +102,8 @@ export class SearchController {
     positionOrVaultId: bigint,
     tradingMode: TradingMode
   ): Promise<ControllerResult> {
-    const positionOrVault = await this.positionOrVaultRepository.findById(
-      positionOrVaultId
-    )
+    const positionOrVault =
+      await this.positionOrVaultRepository.findById(positionOrVaultId)
     if (positionOrVault === undefined) {
       return {
         type: 'not found',

@@ -183,7 +183,6 @@ export class EthereumClient {
     const encoded = coder.encodeFunctionData(name, args)
 
     try {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
       const result = await this.rawCall(address, encoded)
       try {
         const decodedName = coder.decodeFunctionResult(name, result)

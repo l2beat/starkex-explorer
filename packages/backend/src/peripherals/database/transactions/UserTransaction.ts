@@ -27,9 +27,7 @@ export type UserTransactionData =
   | FreezeRequestData
 
 export type WithdrawalPerformedData =
-  | WithdrawData
-  | WithdrawWithTokenIdData
-  | MintWithdrawData
+  WithdrawData | WithdrawWithTokenIdData | MintWithdrawData
 
 export type UserTransactionJSON = ToJSON<UserTransactionData>
 

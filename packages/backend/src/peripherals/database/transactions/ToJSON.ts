@@ -22,6 +22,6 @@ export type ToJSON<T> = {
   [K in keyof T]: T[K] extends StringConvertible
     ? string
     : T[K] extends object
-    ? ToJSON<T[K]>
-    : T[K]
+      ? ToJSON<T[K]>
+      : T[K]
 }

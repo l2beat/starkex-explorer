@@ -1,4 +1,4 @@
-import Router from '@koa/router'
+import { Router } from '@koa/router'
 import { Logger } from '@l2beat/backend-tools'
 import Koa, { Context, Middleware } from 'koa'
 import auth from 'koa-basic-auth'
@@ -17,7 +17,11 @@ interface Options {
 export class ApiServer {
   private app: Koa
 
-  constructor(private port: number, private logger: Logger, options: Options) {
+  constructor(
+    private port: number,
+    private logger: Logger,
+    options: Options
+  ) {
     this.logger = this.logger.for(this)
     this.app = new Koa()
 

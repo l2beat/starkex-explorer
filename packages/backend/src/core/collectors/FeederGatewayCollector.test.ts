@@ -489,7 +489,7 @@ const fakeStateUpdateRecord = (id: number) =>
     batchId: id - 1,
     id,
     blockNumber: id + 1000,
-  } as StateUpdateRecord)
+  }) as StateUpdateRecord
 
 const fakePerpetualBatchInfo = (batchId: number): PerpetualBatchInfo => {
   return {

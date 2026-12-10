@@ -95,9 +95,8 @@ describe(LiveL2TransactionClient.name, () => {
           fetchClient
         )
 
-        const response = await transactionClient.getThirdPartyIdByTransactionId(
-          1
-        )
+        const response =
+          await transactionClient.getThirdPartyIdByTransactionId(1)
 
         expect(getThirdPartyIdByTransactionIdUrl).toHaveBeenCalledWith(1)
         expect(fetchClient.fetchRetry).toHaveBeenCalledWith(

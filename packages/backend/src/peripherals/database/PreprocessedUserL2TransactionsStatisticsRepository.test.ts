@@ -41,7 +41,7 @@ describe(PreprocessedUserL2TransactionsStatisticsRepository.name, () => {
       },
       trx
     )
-    await preprocessedStateUpdateRepository.add(
+    ;(await preprocessedStateUpdateRepository.add(
       {
         stateUpdateId: 200,
         stateTransitionHash: Hash256.fake('13000'),
@@ -54,7 +54,7 @@ describe(PreprocessedUserL2TransactionsStatisticsRepository.name, () => {
           stateTransitionHash: Hash256.fake('19000'),
         },
         trx
-      )
+      ))
     await repository.deleteAll(trx)
   })
 

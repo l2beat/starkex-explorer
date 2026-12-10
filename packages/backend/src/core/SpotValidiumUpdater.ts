@@ -62,7 +62,7 @@ export class SpotValidiumUpdater extends StateUpdater<VaultLeaf> {
     const forcedActions: FullWithdrawal[] =
       spotCairoOutput.modifications.filter(
         (modification) => modification.type === 'fullWithdrawal'
-      ) as FullWithdrawal[]
+      )
 
     return await this.processStateTransition(
       {

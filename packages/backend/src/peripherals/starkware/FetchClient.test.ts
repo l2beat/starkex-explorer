@@ -1,6 +1,5 @@
 import { Logger } from '@l2beat/backend-tools'
 import { expect, mockFn, mockObject } from 'earl'
-import { Response } from 'koa'
 
 import { FetchClient } from './FetchClient'
 
@@ -37,7 +36,7 @@ describe(FetchClient.name, () => {
     })
 
     it('should not retry on success', async () => {
-      const fetch = mockFn().resolvesTo({} as Response)
+      const fetch = mockFn().resolvesTo({})
 
       fetchClient.fetch = fetch
 
