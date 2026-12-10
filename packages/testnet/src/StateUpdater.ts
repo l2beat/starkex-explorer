@@ -22,6 +22,7 @@ import {
 } from '@explorer/types'
 import { solidityKeccak256 } from 'ethers/lib/utils'
 
+import { COLLATERAL_ASSET_TYPE } from './constants'
 import { Contracts } from './deployContracts'
 
 export interface UpdateData {
@@ -76,7 +77,7 @@ export class StateUpdater {
 
     const oldState = this.lastState
     const newState: State = {
-      indices: [],
+      indices: latestFundingIndices(updateData.funding) ?? oldState.indices,
       oraclePrices: updateData.prices,
       orderHeight: 64,
       orderRoot: PedersenHash.fake(),
@@ -100,7 +101,22 @@ export class StateUpdater {
       positions: updateData.positions,
     }
 
+    await this.allowForcedWithdrawals(updateData.forcedActions)
     await this.performStateTransition(onChainData)
+  }
+
+  // The real contract allows the withdrawal inside updateState. Doing it before
+  // the state transition fact means it is mined once the fact is visible.
+  private async allowForcedWithdrawals(forcedActions: PerpetualForcedAction[]) {
+    for (const action of forcedActions) {
+      if (action.type !== 'withdrawal') continue
+      await this.contracts.perpetual.allowWithdrawal(
+        action.starkKey.toString(),
+        COLLATERAL_ASSET_TYPE.toString(),
+        action.amount
+      )
+      console.log(`Allowed withdrawal ${action.starkKey.toString()}`)
+    }
   }
 
   private async performStateTransition(onChainData: OnChainData) {
@@ -138,4 +154,11 @@ export class StateUpdater {
     )
     console.log(`Registered state transition ${stateTransitionFact}`)
   }
+}
+
+// The state's global funding indices are those of its latest funding tick.
+// The backend values every synthetic position with them.
+function latestFundingIndices(funding: FundingEntry[]) {
+  return [...funding].reverse().find((entry) => entry.indices.length > 0)
+    ?.indices
 }
