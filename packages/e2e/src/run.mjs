@@ -80,8 +80,7 @@ let interrupted
 
 async function main() {
   installSignalHandlers()
-  mkdirSync(OUT, { recursive: true })
-  removePreviousOutputs()
+  prepareOutputDir()
   let exitCode = 1
   try {
     await preflight()
@@ -277,7 +276,7 @@ const SCENARIOS = {
     expect(form.status, 'forced withdrawal form status').toBe(200)
     expectCleanPage(form, 'forced withdrawal form')
     capturePage('forcedWithdrawal:form', form)
-    await page.locator('#fi-amount-input').fill('1')
+    await page.locator('#fi-amount-input').fill('1') // USDC
     await page.waitForFunction(
       () =>
         !document.querySelector('#fi-submit-button')?.hasAttribute('disabled')
@@ -292,6 +291,9 @@ const SCENARIOS = {
       .slice(before)
       .find((c) => c.method === 'eth_sendTransaction')
     expect(sent?.decoded?.name, 'sent function').toBe('forcedWithdrawalRequest')
+    expect(sent.decoded.args.quantizedAmount, 'sent quantized amount').toBe(
+      ethers.utils.parseUnits('1', 6).toString()
+    )
     const receipt = await provider.getTransactionReceipt(txHash)
     expect(receipt?.status, 'forced withdrawal receipt status').toBe(1)
 
@@ -1386,14 +1388,26 @@ function stringifyArg(v) {
 // #endregion
 // #region Output
 
-// Only our own files: --out may point at a directory that holds other things.
-function removePreviousOutputs() {
+// --out may point at a directory that holds other things, so only an empty
+// one or one an earlier run marked as its own gets cleaned.
+const OUTPUT_MARKER = '.starkex-e2e-output'
+
+function prepareOutputDir() {
+  mkdirSync(OUT, { recursive: true })
+  const names = readdirSync(OUT)
+  if (names.length > 0 && !names.includes(OUTPUT_MARKER)) {
+    console.error(
+      `--out ${OUT} is not empty and was not written by this harness; pick an empty or new directory`
+    )
+    process.exit(2)
+  }
   const ours =
     /^(report\.json|pages|testnet\.log|backend\.log|failure-.*\.png)$/
-  for (const name of readdirSync(OUT)) {
+  for (const name of names) {
     if (ours.test(name))
       rmSync(join(OUT, name), { recursive: true, force: true })
   }
+  writeFileSync(join(OUT, OUTPUT_MARKER), '')
 }
 
 function writeOutputs() {
@@ -1616,7 +1630,8 @@ function help() {
 Needs a built repo (pnpm build), anvil on PATH, Playwright's Chromium, and a
 Postgres server.
 
-  --out <dir>          output dir: report.json, pages/, *.log, failure-*.png (default packages/e2e/out)
+  --out <dir>          new, empty, or earlier e2e output dir: report.json, pages/, *.log,
+                       failure-*.png (default packages/e2e/out)
   --pg <url>           Postgres server URL without database name (default postgresql://postgres:password@127.0.0.1:5432)
   --port <n>           backend port (default 3401); the testnet RPC is always 8545
   --control-port <n>   testnet hook control port (default 8547)
