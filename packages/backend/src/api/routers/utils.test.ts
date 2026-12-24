@@ -8,7 +8,7 @@ import {
   ControllerRedirectResult,
   ControllerSuccessResult,
 } from '../controllers/ControllerResult'
-import { applyControllerResult } from './utils'
+import { applyControllerResult, getPagination } from './utils'
 
 const SUCCESS_RESULT: ControllerSuccessResult = {
   type: 'success',
@@ -67,5 +67,39 @@ describe(applyControllerResult.name, () => {
   it('handles redirect result', () => {
     applyControllerResult(ctx, REDIRECT_RESULT)
     expect(ctx.redirect).toHaveBeenOnlyCalledWith(REDIRECT_RESULT.url)
+  })
+})
+
+describe(getPagination.name, () => {
+  it('uses the first page of 50 rows by default', () => {
+    expect(getPagination({})).toEqual({ limit: 50, offset: 0 })
+  })
+
+  it('turns a page into an offset', () => {
+    expect(getPagination({ page: 3, perPage: 20 })).toEqual({
+      limit: 20,
+      offset: 40,
+    })
+  })
+
+  it('keeps rows per page between 1 and 200', () => {
+    expect(getPagination({ perPage: 0 }).limit).toEqual(1)
+    expect(getPagination({ perPage: 1000 }).limit).toEqual(200)
+  })
+
+  it('keeps the offset an exact integer for any page', () => {
+    for (const perPage of [1, 50, 200]) {
+      for (const page of [Number.MAX_SAFE_INTEGER, 2 ** 60, 1e308]) {
+        const { offset } = getPagination({ page, perPage })
+        expect(Number.isSafeInteger(offset)).toEqual(true)
+        expect(offset % perPage).toEqual(0)
+      }
+    }
+  })
+
+  it('leaves a large page that still has an exact offset as it is', () => {
+    expect(getPagination({ page: 2 ** 40, perPage: 200 }).offset).toEqual(
+      (2 ** 40 - 1) * 200
+    )
   })
 })

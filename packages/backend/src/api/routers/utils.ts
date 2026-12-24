@@ -51,8 +51,10 @@ export function getPagination(query: {
   page?: number
   perPage?: number
 }): PaginationOptions {
-  const page = Math.max(1, query.page ?? 1)
   const perPage = Math.max(1, Math.min(200, query.perPage ?? 50))
+  // Past this page the offset would no longer be an exact integer.
+  const lastPage = Math.floor(Number.MAX_SAFE_INTEGER / perPage)
+  const page = Math.max(1, Math.min(lastPage, query.page ?? 1))
   return {
     limit: perPage,
     offset: (page - 1) * perPage,
