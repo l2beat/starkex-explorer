@@ -71,7 +71,11 @@ export function TablePagination(props: TablePaginationProps) {
   )
 }
 
-function getPages(current: number, total: number, surroundingPages: number) {
+export function getPages(
+  current: number,
+  total: number,
+  surroundingPages: number
+) {
   return {
     previous: current - 1 < 1 ? undefined : current - 1,
     next: current + 1 > total ? undefined : current + 1,
@@ -82,6 +86,25 @@ function getPages(current: number, total: number, surroundingPages: number) {
 function getPageSet(current: number, total: number, surroundingPages: number) {
   const pages = new Set([1, total])
 
+  const { first, last } = getPageRange(current, total, surroundingPages)
+  for (let page = first; page <= last; page++) {
+    pages.add(page)
+    if (page === 3) pages.add(2)
+    if (page === total - 2) pages.add(total - 1)
+  }
+
+  return pages
+}
+
+/**
+ * The pages shown around the current one. Only pages from 1 to total are
+ * shown, so the range stays within them, whatever page was asked for.
+ */
+export function getPageRange(
+  current: number,
+  total: number,
+  surroundingPages: number
+) {
   let startFrom = current - surroundingPages
   if (startFrom > total - surroundingPages * 2 - 2) {
     startFrom = total - surroundingPages * 2 - 2
@@ -91,14 +114,7 @@ function getPageSet(current: number, total: number, surroundingPages: number) {
     endAt = surroundingPages * 2 + 3
   }
 
-  for (let i = startFrom; i <= endAt; i++) {
-    const page = Math.max(1, Math.min(total, i))
-    pages.add(page)
-    if (page === 3) pages.add(2)
-    if (page === total - 2) pages.add(total - 1)
-  }
-
-  return pages
+  return { first: Math.max(1, startFrom), last: Math.min(total, endAt) }
 }
 
 function getDisplay(pages: Set<number>) {
